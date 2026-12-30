@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@1&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/output.css">
+  <link rel="shortcut icon" href="assets/images/icon.png" type="image/x-icon">
+  <title>Home - CloudTail Lite</title>
+</head>
+
+<body>
+  <div class="agw">
+    <div
+      class="app bg-[#fff] relative z-[1] before:content-[''] before:absolute before:top-0 before:right-0 before:w-full before:h-full before:bg-no-repeat before:z-[-1] before:bg-[url('../images/VectorBG.png')] plusJakartaSans font-[300] text-[14px]  min-h-screen">
+
+      <!-- ========== HEADER ========== -->
+      <header class="flex flex-wrap lg:justify-start lg:flex-nowrap z-50 w-full py-7" x-data="{ mobileMenuOpen: false, megaMenuOpen: null, activeMenu: null }">
+        <nav class="relative max-w-7xl w-full flex flex-wrap grid grid-cols-4 lg:grid-cols-12 basis-full items-center px-4 md:px-6 lg:px-8 mx-auto">
+          <div class="col-span-1 lg:col-span-3 flex items-center">
+            <!-- Logo -->
+            <a class="w-32" href="index.html">
+              <img src="./assets/images/cloudtail-logo.png" alt="CloudTail Logo">
+            </a>
+          </div>
+
+          <!-- Button Group -->
+          <div class="flex items-center gap-x-1 lg:gap-x-2 ms-auto py-1 lg:ps-6 lg:order-3 col-span-3 lg:col-span-3">
+            <p class="text-[9px] md:text-[12px] hover:text-base-content bg-[#7300ff] text-white rounded-full flex items-center justify-center w-5 h-5 relative right-[-10px]">2</p>
+            <a href="" class="relative flex justify-center items-center mx-4">
+              <img src="./assets/images/shopping-bag.svg" alt="Cart">
+            </a>
+            <a href="login.html" class="text-[10px] md:text-[14px] items-center rounded-2xl px-2 md:px-4 py-2 md:py-4 text-[#000000] plusJakartaSans font-[300] bg-[#fff] border-1 border-[#EBEBEB] hover:border-[#632AFF] transition-all duration-300">
+              Login & Register
+              <img class="hidden md:inline-block float-right mx-1 mt-0" src="./assets/images/fi_user.svg" alt="">
+              <img class="hidden md:inline-block float-right mx-2 mt-1" src="./assets/images/Linse.svg" alt="">
+            </a>
+            <div class="lg:hidden">
+              <button type="button" @click="mobileMenuOpen = true" class="size-9.5 flex justify-center items-center text-black hover:bg-gray-100 rounded-lg transition-all duration-200">
+                <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="3" x2="21" y1="6" y2="6" />
+                  <line x1="3" x2="21" y1="12" y2="12" />
+                  <line x1="3" x2="21" y1="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden lg:block lg:w-auto lg:basis-auto lg:order-2 lg:col-span-6">
+            <div class="flex flex-col gap-y-4 gap-x-0 mt-5 lg:flex-row lg:justify-center lg:items-center lg:gap-y-0 lg:gap-x-7 lg:mt-0">
+              <div>
+                <a class="relative inline-block text-[#000] font-[600] transition ease-in-out" href="index.html">Home</a>
+              </div>
+              
+              <!-- Services Mega Menu Trigger (Style 1) -->
+              <div class="relative" @mouseenter="megaMenuOpen = 'services'" @mouseleave="megaMenuOpen = null">
+                <a class="inline-flex items-center gap-1 text-[#838383] hover:text-black hover:font-[600] transition ease-in-out cursor-pointer" :class="megaMenuOpen === 'services' ? 'text-black font-[600]' : ''">
+                  Services
+                  <svg class="w-4 h-4 transition-transform duration-300" :class="megaMenuOpen === 'services' ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Products Mega Menu Trigger (Style 2) -->
+              <div class="relative" @mouseenter="activeMenu = 'products'" @mouseleave="activeMenu = null">
+                <a class="inline-flex items-center gap-1 text-[#838383] hover:text-black hover:font-[600] transition ease-in-out cursor-pointer" :class="activeMenu === 'products' ? 'text-black font-[600]' : ''">
+                  Products
+                  <svg class="w-4 h-4 transition-transform duration-300" :class="activeMenu === 'products' ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Solutions Mega Menu Trigger (Style 3) -->
+              <div class="relative" @mouseenter="activeMenu = 'solutions'" @mouseleave="activeMenu = null">
+                <a class="inline-flex items-center gap-1 text-[#838383] hover:text-black hover:font-[600] transition ease-in-out cursor-pointer" :class="activeMenu === 'solutions' ? 'text-black font-[600]' : ''">
+                  Solutions
+                  <svg class="w-4 h-4 transition-transform duration-300" :class="activeMenu === 'solutions' ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </a>
+              </div>
+
+           
+              <div>
+                <a class="inline-block text-[#838383] hover:text-black hover:font-[600] transition ease-in-out" href="contact-us.html">Contact Us</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== MEGA MENU DROPDOWN - STYLE 1 (SERVICES) ========== -->
+          <div 
+            x-show="megaMenuOpen === 'services'"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 translate-y-4"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 translate-y-4"
+            @mouseenter="megaMenuOpen = 'services'"
+            @mouseleave="megaMenuOpen = null"
+            class="absolute top-full left-0 right-0 z-50 mt-2"
+            style="display: none;"
+            x-cloak
+          >
+            <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+              <div class="bg-white rounded-[30px] shadow-[0px_20px_80px_-20px_rgba(99,42,255,0.15)] border border-[#EBEBEB] overflow-hidden">
+                
+                <!-- Mega Menu Header -->
+                <div class="bg-gradient-to-r from-[#632AFF] to-[#8E64FF] px-8 py-6">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                      <div class="w-12 h-12 bg-white/20 backdrop-blur-xl rounded-2xl flex items-center justify-center">
+                        <i class="fi fi-rr-cloud text-white text-xl relative top-[2px]"></i>
+                      </div>
+                      <div>
+                        <h3 class="text-white text-xl font-[600] clashDisplay">Our Services</h3>
+                        <p class="text-white/70 text-sm">Explore our complete hosting solutions</p>
+                      </div>
+                    </div>
+                    <a href="linux-hosting.html" class="hidden md:flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-5 py-2.5 rounded-full text-sm font-[500] transition-all duration-300 backdrop-blur-xl">
+                      View All Services
+                      <i class="fi fi-rr-arrow-right text-xs relative top-[1px]"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Mega Menu Content -->
+                <div class="p-8">
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Hosting Services -->
+                    <div class="group">
+                      <div class="p-6 rounded-[20px] border-2 border-dashed border-[#EBEBEB] hover:border-[#632AFF] hover:bg-[#F8F6FE] transition-all duration-300 h-full">
+                        <div class="flex items-center gap-4 mb-4">
+                          <div class="w-14 h-14 bg-gradient-to-br from-[#632AFF] to-[#8E64FF] rounded-2xl flex items-center justify-center shadow-lg shadow-[#632AFF]/30 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fi fi-rr-database text-white text-xl relative top-[2px]"></i>
+                          </div>
+                          <div>
+                            <h4 class="text-lg font-[600] text-black clashDisplay">Web Hosting</h4>
+                            <span class="text-[#632AFF] text-xs font-[500] bg-[#632AFF]/10 px-2 py-0.5 rounded-full">Popular</span>
+                          </div>
+                        </div>
+                        <p class="text-[#838383] text-sm mb-4 leading-relaxed">High-speed Linux hosting with unlimited resources and 24/7 support.</p>
+                        <ul class="space-y-2">
+                          <li>
+                            <a href="linux-hosting.html" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#632AFF] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#632AFF]"></i>
+                              Linux Hosting
+                            </a>
+                          </li>
+                          <li>
+                            <a href="wordpress-hosting.html" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#632AFF] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#632AFF]"></i>
+                              WordPress Hosting
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#632AFF] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#632AFF]"></i>
+                              Reseller Hosting
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- VPS Services -->
+                    <div class="group">
+                      <div class="p-6 rounded-[20px] border-2 border-dashed border-[#EBEBEB] hover:border-[#FF7A00] hover:bg-[#FFF8F3] transition-all duration-300 h-full">
+                        <div class="flex items-center gap-4 mb-4">
+                          <div class="w-14 h-14 bg-gradient-to-br from-[#FF7A00] to-[#FCA400] rounded-2xl flex items-center justify-center shadow-lg shadow-[#FF7A00]/30 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fi fi-rr-network text-white text-xl relative top-[2px]"></i>
+                          </div>
+                          <div>
+                            <h4 class="text-lg font-[600] text-black clashDisplay">VPS Servers</h4>
+                            <span class="text-[#FF7A00] text-xs font-[500] bg-[#FF7A00]/10 px-2 py-0.5 rounded-full">High Performance</span>
+                          </div>
+                        </div>
+                        <p class="text-[#838383] text-sm mb-4 leading-relaxed">Powerful virtual servers with dedicated resources and full root access.</p>
+                        <ul class="space-y-2">
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#FF7A00] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#FF7A00]"></i>
+                              US VPS
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#FF7A00] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#FF7A00]"></i>
+                              Germany VPS
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#FF7A00] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#FF7A00]"></i>
+                              International VPS
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- Dedicated Servers -->
+                    <div class="group">
+                      <div class="p-6 rounded-[20px] border-2 border-dashed border-[#EBEBEB] hover:border-[#20C5E9] hover:bg-[#F0FCFF] transition-all duration-300 h-full">
+                        <div class="flex items-center gap-4 mb-4">
+                          <div class="w-14 h-14 bg-gradient-to-br from-[#20C5E9] to-[#68DDF7] rounded-2xl flex items-center justify-center shadow-lg shadow-[#20C5E9]/30 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fi fi-rr-layers text-white text-xl relative top-[2px]"></i>
+                          </div>
+                          <div>
+                            <h4 class="text-lg font-[600] text-black clashDisplay">Dedicated</h4>
+                            <span class="text-[#20C5E9] text-xs font-[500] bg-[#20C5E9]/10 px-2 py-0.5 rounded-full">Enterprise</span>
+                          </div>
+                        </div>
+                        <p class="text-[#838383] text-sm mb-4 leading-relaxed">Full dedicated server resources for maximum power and control.</p>
+                        <ul class="space-y-2">
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#20C5E9] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#20C5E9]"></i>
+                              Managed Dedicated
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#20C5E9] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#20C5E9]"></i>
+                              Unmanaged Dedicated
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#20C5E9] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#20C5E9]"></i>
+                              GPU Servers
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- Additional Services -->
+                    <div class="group">
+                      <div class="p-6 rounded-[20px] border-2 border-dashed border-[#EBEBEB] hover:border-[#FF005E] hover:bg-[#FFF5F8] transition-all duration-300 h-full">
+                        <div class="flex items-center gap-4 mb-4">
+                          <div class="w-14 h-14 bg-gradient-to-br from-[#FF005E] to-[#FF6D94] rounded-2xl flex items-center justify-center shadow-lg shadow-[#FF005E]/30 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fi fi-rr-shield-check text-white text-xl relative top-[2px]"></i>
+                          </div>
+                          <div>
+                            <h4 class="text-lg font-[600] text-black clashDisplay">Security</h4>
+                            <span class="text-[#FF005E] text-xs font-[500] bg-[#FF005E]/10 px-2 py-0.5 rounded-full">Essential</span>
+                          </div>
+                        </div>
+                        <p class="text-[#838383] text-sm mb-4 leading-relaxed">SSL certificates and security solutions to protect your website.</p>
+                        <ul class="space-y-2">
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#FF005E] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#FF005E]"></i>
+                              SSL Certificates
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#FF005E] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#FF005E]"></i>
+                              DDoS Protection
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#" class="flex items-center gap-2 text-sm text-[#555] hover:text-[#FF005E] transition-colors">
+                              <i class="fi fi-rr-angle-small-right text-[#FF005E]"></i>
+                              Backup Services
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- Bottom Section - Featured Offer -->
+                  <div class="mt-8 p-6 bg-gradient-to-r from-[#100A22] to-[#1a1235] rounded-[20px] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-[#632AFF]/20 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-[#FF7A00]/20 rounded-full blur-3xl"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                      <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-white/10 backdrop-blur-xl rounded-2xl flex items-center justify-center">
+                          <i class="fi fi-sr-badge-percent text-[#FCA400] text-2xl relative top-[2px]"></i>
+                        </div>
+                        <div>
+                          <h4 class="text-white text-lg font-[600] clashDisplay">Special Launch Offer!</h4>
+                          <p class="text-white/70 text-sm">Get 50% OFF on your first year of hosting</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-4">
+                        <div class="text-center">
+                          <span class="text-3xl font-bold text-white clashDisplay">$4.99</span>
+                          <span class="text-white/70 text-sm">/mo</span>
+                          <p class="text-[#838383] text-xs line-through">$9.99/mo</p>
+                        </div>
+                        <a href="linux-hosting.html" class="bg-gradient-to-r from-[#FF7A00] to-[#FCA400] hover:from-[#FF8C1A] hover:to-[#FFB833] text-white font-[600] px-6 py-3 rounded-full transition-all duration-300 shadow-lg shadow-[#FF7A00]/30 hover:shadow-[#FF7A00]/50 hover:scale-105">
+                          Get Started
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ========== END MEGA MENU STYLE 1 ========== -->
+
+          <!-- ========== MEGA MENU DROPDOWN - STYLE 2 (PRODUCTS) ========== -->
+          <div 
+            x-show="activeMenu === 'products'"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-2"
+            @mouseenter="activeMenu = 'products'"
+            @mouseleave="activeMenu = null"
+            class="absolute top-full left-1/2 -translate-x-1/2 pt-4 z-50"
+            style="display: none;"
+            x-cloak
+          >
+            <div class="w-[900px] bg-white rounded-[24px] shadow-[0px_25px_100px_-20px_rgba(0,0,0,0.15)] border border-[#EBEBEB] overflow-hidden">
+              <div class="grid grid-cols-12 gap-0">
+                
+                <!-- Left Side - Categories -->
+                <div class="col-span-8 p-8">
+                  <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-gradient-to-br from-[#632AFF] to-[#8E64FF] rounded-xl flex items-center justify-center">
+                      <i class="fi fi-rr-box-open text-white relative top-[2px]"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-[600] clashDisplay text-black">Our Products</h3>
+                      <p class="text-[#838383] text-xs">Choose from our wide range of services</p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-4">
+                    <!-- Hosting -->
+                    <a href="linux-hosting.html" class="group p-4 rounded-2xl hover:bg-gradient-to-br hover:from-[#632AFF] hover:to-[#8E64FF] transition-all duration-300 border border-transparent hover:border-[#632AFF]">
+                      <div class="w-12 h-12 bg-[#F8F6FE] group-hover:bg-white/20 rounded-xl flex items-center justify-center mb-3 transition-all duration-300">
+                        <i class="fi fi-rr-database text-[#632AFF] group-hover:text-white text-lg relative top-[2px]"></i>
+                      </div>
+                      <h4 class="font-[600] text-black group-hover:text-white mb-1 transition-colors">Web Hosting</h4>
+                      <p class="text-[#838383] group-hover:text-white/80 text-xs transition-colors">From $2.99/mo</p>
+                    </a>
+
+                    <!-- VPS -->
+                    <a href="#" class="group p-4 rounded-2xl hover:bg-gradient-to-br hover:from-[#FF7A00] hover:to-[#FCA400] transition-all duration-300 border border-transparent hover:border-[#FF7A00]">
+                      <div class="w-12 h-12 bg-[#FFF8F3] group-hover:bg-white/20 rounded-xl flex items-center justify-center mb-3 transition-all duration-300">
+                        <i class="fi fi-rr-network text-[#FF7A00] group-hover:text-white text-lg relative top-[2px]"></i>
+                      </div>
+                      <h4 class="font-[600] text-black group-hover:text-white mb-1 transition-colors">VPS Servers</h4>
+                      <p class="text-[#838383] group-hover:text-white/80 text-xs transition-colors">From $9.99/mo</p>
+                    </a>
+
+                    <!-- Dedicated -->
+                    <a href="#" class="group p-4 rounded-2xl hover:bg-gradient-to-br hover:from-[#20C5E9] hover:to-[#68DDF7] transition-all duration-300 border border-transparent hover:border-[#20C5E9]">
+                      <div class="w-12 h-12 bg-[#F0FCFF] group-hover:bg-white/20 rounded-xl flex items-center justify-center mb-3 transition-all duration-300">
+                        <i class="fi fi-rr-layers text-[#20C5E9] group-hover:text-white text-lg relative top-[2px]"></i>
+                      </div>
+                      <h4 class="font-[600] text-black group-hover:text-white mb-1 transition-colors">Dedicated</h4>
+                      <p class="text-[#838383] group-hover:text-white/80 text-xs transition-colors">From $99/mo</p>
+                    </a>
+
+                    <!-- Domain -->
+                    <a href="domain.html" class="group p-4 rounded-2xl hover:bg-gradient-to-br hover:from-[#00D7B7] hover:to-[#00F5D4] transition-all duration-300 border border-transparent hover:border-[#00D7B7]">
+                      <div class="w-12 h-12 bg-[#F0FDF9] group-hover:bg-white/20 rounded-xl flex items-center justify-center mb-3 transition-all duration-300">
+                        <i class="fi fi-rr-globe text-[#00D7B7] group-hover:text-white text-lg relative top-[2px]"></i>
+                      </div>
+                      <h4 class="font-[600] text-black group-hover:text-white mb-1 transition-colors">Domains</h4>
+                      <p class="text-[#838383] group-hover:text-white/80 text-xs transition-colors">From $8.99/yr</p>
+                    </a>
+
+                    <!-- SSL -->
+                    <a href="#" class="group p-4 rounded-2xl hover:bg-gradient-to-br hover:from-[#FF005E] hover:to-[#FF6D94] transition-all duration-300 border border-transparent hover:border-[#FF005E]">
+                      <div class="w-12 h-12 bg-[#FFF5F8] group-hover:bg-white/20 rounded-xl flex items-center justify-center mb-3 transition-all duration-300">
+                        <i class="fi fi-rr-lock text-[#FF005E] group-hover:text-white text-lg relative top-[2px]"></i>
+                      </div>
+                      <h4 class="font-[600] text-black group-hover:text-white mb-1 transition-colors">SSL Certificates</h4>
+                      <p class="text-[#838383] group-hover:text-white/80 text-xs transition-colors">From $9.99/yr</p>
+                    </a>
+
+                    <!-- Email -->
+                    <a href="#" class="group p-4 rounded-2xl hover:bg-gradient-to-br hover:from-[#000] hover:to-[#333] transition-all duration-300 border border-transparent hover:border-[#000]">
+                      <div class="w-12 h-12 bg-[#F5F5F5] group-hover:bg-white/20 rounded-xl flex items-center justify-center mb-3 transition-all duration-300">
+                        <i class="fi fi-rr-envelope text-[#000] group-hover:text-white text-lg relative top-[2px]"></i>
+                      </div>
+                      <h4 class="font-[600] text-black group-hover:text-white mb-1 transition-colors">Email Hosting</h4>
+                      <p class="text-[#838383] group-hover:text-white/80 text-xs transition-colors">From $1.99/mo</p>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Right Side - Featured -->
+                <div class="col-span-4 bg-gradient-to-br from-[#100A22] to-[#1a1235] p-8 relative overflow-hidden">
+                  <div class="absolute top-0 right-0 w-32 h-32 bg-[#632AFF]/30 rounded-full blur-3xl"></div>
+                  <div class="absolute bottom-0 left-0 w-24 h-24 bg-[#FF7A00]/30 rounded-full blur-3xl"></div>
+                  
+                  <div class="relative z-10">
+                    <span class="inline-flex items-center gap-1 bg-[#FF7A00] text-white text-xs font-[600] px-3 py-1 rounded-full mb-4">
+                      <i class="fi fi-sr-flame relative top-[1px]"></i>
+                      Hot Deal
+                    </span>
+                    <h4 class="text-white text-xl font-[700] clashDisplay mb-2">WordPress Hosting</h4>
+                    <p class="text-white/70 text-sm mb-6">Get started with our optimized WordPress hosting solution.</p>
+                    
+                    <div class="flex items-baseline gap-2 mb-6">
+                      <span class="text-4xl font-[700] text-white clashDisplay">$2.99</span>
+                      <span class="text-white/60 text-sm">/month</span>
+                    </div>
+
+                    <ul class="space-y-3 mb-6">
+                      <li class="flex items-center gap-2 text-white/80 text-sm">
+                        <i class="fi fi-rr-check text-[#00D7B7] relative top-[2px]"></i>
+                        Free SSL Certificate
+                      </li>
+                      <li class="flex items-center gap-2 text-white/80 text-sm">
+                        <i class="fi fi-rr-check text-[#00D7B7] relative top-[2px]"></i>
+                        Free Domain (1yr)
+                      </li>
+                      <li class="flex items-center gap-2 text-white/80 text-sm">
+                        <i class="fi fi-rr-check text-[#00D7B7] relative top-[2px]"></i>
+                        24/7 Support
+                      </li>
+                    </ul>
+
+                    <a href="linux-hosting.html" class="block w-full text-center bg-white hover:bg-gray-100 text-[#632AFF] font-[600] py-3 rounded-xl transition-all duration-300">
+                      Get Started
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ========== END MEGA MENU STYLE 2 ========== -->
+
+          <!-- ========== MEGA MENU DROPDOWN - STYLE 3 (SOLUTIONS) ========== -->
+          <div 
+            x-show="activeMenu === 'solutions'"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-2"
+            @mouseenter="activeMenu = 'solutions'"
+            @mouseleave="activeMenu = null"
+            class="absolute top-full left-1/2 -translate-x-1/2 pt-4 z-50"
+            style="display: none;"
+            x-cloak
+          >
+            <div class="w-[650px] bg-white rounded-[24px] shadow-[0px_25px_100px_-20px_rgba(0,0,0,0.15)] border border-[#EBEBEB] overflow-hidden p-6">
+              <div class="grid grid-cols-2 gap-6">
+                <!-- By Business Type -->
+                <div>
+                  <h4 class="text-xs font-[600] text-[#838383] uppercase tracking-wider mb-4">By Business Type</h4>
+                  <div class="space-y-2">
+                    <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8F6FE] group transition-all duration-300">
+                      <div class="w-10 h-10 bg-[#F8F6FE] group-hover:bg-[#632AFF] rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fi fi-rr-briefcase text-[#632AFF] group-hover:text-white relative top-[2px]"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-[600] text-black text-sm">For Startups</h5>
+                        <p class="text-[#838383] text-xs">Scale-ready solutions</p>
+                      </div>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8F6FE] group transition-all duration-300">
+                      <div class="w-10 h-10 bg-[#FFF8F3] group-hover:bg-[#FF7A00] rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fi fi-rr-building text-[#FF7A00] group-hover:text-white relative top-[2px]"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-[600] text-black text-sm">For Enterprise</h5>
+                        <p class="text-[#838383] text-xs">Enterprise-grade infrastructure</p>
+                      </div>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8F6FE] group transition-all duration-300">
+                      <div class="w-10 h-10 bg-[#F0FCFF] group-hover:bg-[#20C5E9] rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fi fi-rr-shopping-cart text-[#20C5E9] group-hover:text-white relative top-[2px]"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-[600] text-black text-sm">For E-commerce</h5>
+                        <p class="text-[#838383] text-xs">WooCommerce & Magento ready</p>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- By Use Case -->
+                <div>
+                  <h4 class="text-xs font-[600] text-[#838383] uppercase tracking-wider mb-4">By Use Case</h4>
+                  <div class="space-y-2">
+                    <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8F6FE] group transition-all duration-300">
+                      <div class="w-10 h-10 bg-[#F0FDF9] group-hover:bg-[#00D7B7] rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fi fi-rr-blog-pencil text-[#00D7B7] group-hover:text-white relative top-[2px]"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-[600] text-black text-sm">Blogging</h5>
+                        <p class="text-[#838383] text-xs">WordPress optimized</p>
+                      </div>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8F6FE] group transition-all duration-300">
+                      <div class="w-10 h-10 bg-[#FFF5F8] group-hover:bg-[#FF005E] rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fi fi-rr-rocket-lunch text-[#FF005E] group-hover:text-white relative top-[2px]"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-[600] text-black text-sm">Web Applications</h5>
+                        <p class="text-[#838383] text-xs">Node.js, Python, PHP</p>
+                      </div>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8F6FE] group transition-all duration-300">
+                      <div class="w-10 h-10 bg-[#F5F5F5] group-hover:bg-[#000] rounded-lg flex items-center justify-center transition-all duration-300">
+                        <i class="fi fi-rr-gamepad text-[#000] group-hover:text-white relative top-[2px]"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-[600] text-black text-sm">Game Servers</h5>
+                        <p class="text-[#838383] text-xs">Low latency gaming</p>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom CTA -->
+              <div class="mt-6 pt-6 border-t border-[#EBEBEB]">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-[#632AFF] rounded-full flex items-center justify-center">
+                      <i class="fi fi-rr-headset text-white relative top-[2px]"></i>
+                    </div>
+                    <div>
+                      <h5 class="font-[600] text-black text-sm">Not sure what you need?</h5>
+                      <p class="text-[#838383] text-xs">Our experts can help you choose</p>
+                    </div>
+                  </div>
+                  <a href="contact-us.html" class="bg-[#632AFF] hover:bg-[#5018ff] text-white px-5 py-2.5 rounded-full text-sm font-[500] transition-all duration-300">
+                    Talk to Sales
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ========== END MEGA MENU STYLE 3 ========== -->
+
+          <!-- Mobile Menu -->
+          <div x-show="mobileMenuOpen" 
+               x-transition:enter="transition ease-out duration-300" 
+               x-transition:enter-start="opacity-0" 
+               x-transition:enter-end="opacity-100" 
+               x-transition:leave="transition ease-in duration-200" 
+               x-transition:leave-start="opacity-100" 
+               x-transition:leave-end="opacity-0"
+               @click="mobileMenuOpen = false"
+               class="lg:hidden fixed inset-0 z-50" 
+               style="display: none;"
+               x-cloak>
+            <!-- Backdrop -->
+            <div class="fixed inset-0 bg-black/60 backdrop-blur-sm"></div>
+            
+            <!-- Menu Panel -->
+            <div @click.stop
+                 x-show="mobileMenuOpen"
+                 x-transition:enter="transition ease-out duration-300 transform"
+                 x-transition:enter-start="translate-x-full"
+                 x-transition:enter-end="translate-x-0"
+                 x-transition:leave="transition ease-in duration-200 transform"
+                 x-transition:leave-start="translate-x-0"
+                 x-transition:leave-end="translate-x-full"
+                 class="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl overflow-y-auto">
+              
+              <!-- Header -->
+              <div class="flex items-center justify-between p-6 border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-gradient-to-br from-[#632AFF] to-[#8E64FF] rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                  </div>
+                  <h3 class="font-bold text-lg text-gray-800 clashDisplay">Menu</h3>
+                </div>
+                <button @click="mobileMenuOpen = false" class="p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all duration-200">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                  </svg>
+                </button>
+              </div>
+              
+              <!-- Menu Items -->
+              <div class="p-4 space-y-1">
+                <a href="index.html" class="group flex items-center gap-3 px-4 py-3 text-gray-700 hover:text-[#632AFF] hover:bg-[#F8F6FE] rounded-xl transition-all duration-200">
+                  <i class="fi fi-rr-home text-gray-400 group-hover:text-[#632AFF] relative top-[2px]"></i>
+                  <span class="font-medium">Home</span>
+                </a>
+                
+                <!-- Mobile Services Accordion -->
+                <div x-data="{ open: false }">
+                  <button @click="open = !open" class="group flex items-center justify-between w-full px-4 py-3 text-gray-700 hover:text-[#632AFF] hover:bg-[#F8F6FE] rounded-xl transition-all duration-200">
+                    <div class="flex items-center gap-3">
+                      <i class="fi fi-rr-cloud text-gray-400 group-hover:text-[#632AFF] relative top-[2px]"></i>
+                      <span class="font-medium">Hosting</span>
+                    </div>
+                    <i class="fi fi-rr-angle-small-down transition-transform duration-300" :class="open ? 'rotate-180' : ''"></i>
+                  </button>
+                  <div x-show="open" x-collapse class="pl-8 pr-4 py-2 space-y-2">
+                    <a href="linux-hosting.html" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">Web Hosting</a>
+                    <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">VPS Servers</a>
+                    <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">Dedicated Servers</a>
+                    <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">Security</a>
+                  </div>
+                </div>
+
+                <!-- Mobile Products Accordion -->
+                <div x-data="{ open: false }">
+                  <button @click="open = !open" class="group flex items-center justify-between w-full px-4 py-3 text-gray-700 hover:text-[#632AFF] hover:bg-[#F8F6FE] rounded-xl transition-all duration-200">
+                    <div class="flex items-center gap-3">
+                      <i class="fi fi-rr-box-open text-gray-400 group-hover:text-[#632AFF] relative top-[2px]"></i>
+                      <span class="font-medium">Products</span>
+                    </div>
+                    <i class="fi fi-rr-angle-small-down transition-transform duration-300" :class="open ? 'rotate-180' : ''"></i>
+                  </button>
+                  <div x-show="open" x-collapse class="pl-8 pr-4 py-2 space-y-2">
+                    <a href="linux-hosting.html" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">Web Hosting</a>
+                    <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">VPS Servers</a>
+                    <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">Dedicated Servers</a>
+                    <a href="domain.html" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">Domains</a>
+                  </div>
+                </div>
+
+                <!-- Mobile Solutions Accordion -->
+                <div x-data="{ open: false }">
+                  <button @click="open = !open" class="group flex items-center justify-between w-full px-4 py-3 text-gray-700 hover:text-[#632AFF] hover:bg-[#F8F6FE] rounded-xl transition-all duration-200">
+                    <div class="flex items-center gap-3">
+                      <i class="fi fi-rr-bulb text-gray-400 group-hover:text-[#632AFF] relative top-[2px]"></i>
+                      <span class="font-medium">Solutions</span>
+                    </div>
+                    <i class="fi fi-rr-angle-small-down transition-transform duration-300" :class="open ? 'rotate-180' : ''"></i>
+                  </button>
+                  <div x-show="open" x-collapse class="pl-8 pr-4 py-2 space-y-2">
+                    <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">For Startups</a>
+                    <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">For Enterprise</a>
+                    <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">For E-commerce</a>
+                    <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:text-[#632AFF] rounded-lg hover:bg-[#F8F6FE]">For Bloggers</a>
+                  </div>
+                </div>
+
+                <a href="domain.html" class="group flex items-center gap-3 px-4 py-3 text-gray-700 hover:text-[#632AFF] hover:bg-[#F8F6FE] rounded-xl transition-all duration-200">
+                  <i class="fi fi-rr-globe text-gray-400 group-hover:text-[#632AFF] relative top-[2px]"></i>
+                  <span class="font-medium">Domains</span>
+                </a>
+
+                <a href="#" class="group flex items-center gap-3 px-4 py-3 text-gray-700 hover:text-[#632AFF] hover:bg-[#F8F6FE] rounded-xl transition-all duration-200">
+                  <i class="fi fi-rr-signal-alt-2 text-gray-400 group-hover:text-[#632AFF] relative top-[2px]"></i>
+                  <span class="font-medium">Network Status</span>
+                </a>
+
+                <a href="contact-us.html" class="group flex items-center gap-3 px-4 py-3 text-gray-700 hover:text-[#632AFF] hover:bg-[#F8F6FE] rounded-xl transition-all duration-200">
+                  <i class="fi fi-rr-envelope text-gray-400 group-hover:text-[#632AFF] relative top-[2px]"></i>
+                  <span class="font-medium">Contact Us</span>
+                </a>
+                
+                <div class="pt-4 mt-4 border-t border-gray-100">
+                  <a href="login.html" class="block px-4 py-3 text-center bg-gradient-to-r from-[#632AFF] to-[#8E64FF] text-white rounded-xl font-medium hover:shadow-lg hover:scale-105 transition-all duration-200">
+                    Login & Register
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- End Mobile Menu -->
+
+        </nav>
+      </header>
+      <!-- ========== END HEADER ========== -->
+
+
+
+      <section id="content-section-0">
+        <div class="mx-auto w-full max-w-7xl px-5 pt-8 pb-8 md:px-8 !z-2">
+          <!-- Component -->
+          <div class="grid items-center justify-items-start gap-8 sm:gap-16 md:grid-cols-2">
+            <!-- Hero Content -->
+            <div class="flex flex-col">
+              <button
+                class="relative border-1 border-[#E9E9E9] rounded-full block max-w-[260px] align-middle items-center justify-center mb-8 text-[13px]"><img
+                  class="inline-block mt-1 max-h-[40px]" src="./assets/images/fire.png" alt=""> Over 12,000 Active
+                Customers
+                <img class="absolute right-[-135px] top-1/2" src="./assets/images/Lines1.svg" alt="">
+              </button>
+              <img class="w-[83.98px]" src="./assets/images/tit.svg" alt="">
+              <!-- Hero Title -->
+              <h1 class="mb-8 text-4xl font-bold md:text-6xl md:leading-tight plusJakartaSans">
+                <span class="text-[36px] md:text-[72px] font-[200]">Best <b class="font-[700]">Hosting</b></span>
+                <br>
+                <span class="text-[36px] md:text-[72px] font-[700]">Team <b class="font-[200]">in Reality!</span>
+                <img class="mr-16 mt-4 lg:mt-1" src="./assets/images/Vector 8.svg" alt="">
+              </h1>
+              <p class="mb-6 max-w-lg text-[12px] md:text-[14px] text-gray-500 md:mb-10 lg:mb-12 plusJakartaSans">
+                We provide an unparalleled web hosting experience with high-speed, reliable hosting services tailored to
+                your needs.
+              </p>
+              <!-- Hero Button -->
+              <div class="flex items-center">
+                <img class="inline-block float-right mx-2 mt-1" src="./assets/images/outerline.svg" alt="">
+                <a href="linux-hosting.html"
+                  class="items-center rounded-2xl px-2 md:px-4 py-4 text-[#000000] plusJakartaSans font-[300] bg-[#632AFF] text-white text-[12px] md:text-[14px]">
+
+                  View Services
+                  <img class="hidden md:inline-block float-right mx-1 mt-0" src="./assets/images/Vectorbutton2.svg"
+                    alt="">
+                  <img class="hidden md:inline-block float-right mx-2 mt-1" src="./assets/images/innerline.svg" alt="">
+
+                </a>
+                <a href="javascript:void(0);" class="flex max-w-full items-center font-bold">
+
+                  <p class="text-[#555555] mx-8 plusJakartaSans font-[300] text-[12px] md:text-[14px]">Our Features
+                    <img class="hidden md:inline-block float-right mx-2 mt-0" src="./assets/images/Vectorbutton3.svg"
+                      alt="">
+                  </p>
+                </a>
+              </div>
+            </div>
+            <!-- Hero Image -->
+            <img src="./assets/images/Group 46343.png" alt=""
+              class="h-full w-full m-0 object-contain relative top-16" />
+          </div>
+        </div>
+      </section>
+
+
+      <section id="content-section-1" class="text-gray-600 body-font">
+        <div class="container mx-auto w-full max-w-7xl">
+          <div class="flex flex-wrap sm:-m-4 -mx-4 -mb-10 -mt-4">
+            <div class="p-4 w-1/2 md:w-1/4 flex">
+              <div
+                class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-indigo-100 text-indigo-500 mb-4 flex-shrink-0">
+                <img src="./assets/images/Auto Layout Horizontal6.png" alt="">
+              </div>
+              <div class="flex-grow pl-6">
+                <h2 class="text-[#000000] font-[600] text-[14px] md:text-[16px] mb-2 mx-1">Very Reasonable Price</h2>
+                <p class="text-[#838383] text-[10px] sm:text-[13px] plusJakartaSans font-[400]">Get a good host at the
+                  lowest possible price!</p>
+              </div>
+            </div>
+            <div class="p-4 w-1/2 md:w-1/4 flex">
+              <div
+                class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-indigo-100 text-indigo-500 mb-4 flex-shrink-0">
+                <img src="./assets/images/Auto Layout Horizontal7.png" alt="">
+              </div>
+              <div class="flex-grow pl-6">
+                <h2 class="text-[#000000] font-[600] text-[14px] md:text-[16px] mb-2 mx-1">Very Affordable Price</h2>
+                <p class="text-[#838383] text-[10px] sm:text-[13px] plusJakartaSans font-[400]">Get a good hosting with
+                  the lowest possible price!</p>
+              </div>
+            </div>
+            <div class="p-4 w-1/2 md:w-1/4 flex">
+              <div
+                class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-indigo-100 text-indigo-500 mb-4 flex-shrink-0">
+                <img src="./assets/images/Auto Layout Horizontal8.png" alt="">
+              </div>
+              <div class="flex-grow pl-6">
+                <h2 class="text-[#000000] font-[600] text-[14px] md:text-[16px] mb-2 mx-1">Very Affordable Price</h2>
+                <p class="text-[#838383] text-[10px] sm:text-[13px] plusJakartaSans font-[400]">Get a good hosting with
+                  the lowest possible price!</p>
+              </div>
+            </div>
+            <div class="p-4 w-1/2 md:w-1/4 flex">
+              <div
+                class="w-12 h-12 inline-flex items-center justify-center rounded-full bg-indigo-100 text-indigo-500 mb-4 flex-shrink-0">
+                <img src="./assets/images/Auto Layout Horizontal9.png" alt="">
+              </div>
+              <div class="flex-grow pl-6">
+                <h2 class="text-[#000000] font-[600] text-[14px] md:text-[16px] mb-2 mx-1">Very Affordable Price</h2>
+                <p class="text-[#838383] text-[10px] sm:text-[13px] plusJakartaSans font-[400]">Get a good hosting with
+                  the lowest possible price!</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <section id="content-section-2" class="text-gray-600 body-font mt-20">
+        <div class="container mx-auto w-full max-w-7xl">
+          <h3 class="text-center text-[#000000] plusJakartaSans">
+            <span class="font-[300] block text-[30px] md:text-[48px]">Features of</span>
+            <span class="font-[600] block text-[32px] md:text-[56px]">Hostino Server!</span>
+          </h3>
+          <p class="text-center text-[#838383] text-[14px] plusJakartaSans font-[300] mt-4 mb-12 max-w-2xl mx-auto">
+            The website is designed with the goal of user convenience and simplification of various processes, featuring
+            a simple and user-friendly appearance. This design ensures that users can easily access all parts of the
+            site without any problems and use it effectively.
+          </p>
+          <div class="swiper swiper-features-1 !overflow-visible" data-swiper='{
+                      "slidesPerView": 2,
+                      "spaceBetween": 14,
+                      "loop": true,
+                      "centeredSlides": false,
+                      "breakpoints": {
+                          "320": {
+                              "slidesPerView": 2,
+                              "spaceBetween": 6
+                          },
+                          "640": {
+                              "slidesPerView": 3,
+                              "spaceBetween": 10
+                          },
+                          "1024": {
+                              "slidesPerView": 4,
+                              "spaceBetween": 14
+                          }
+                      },
+                      "pagination": {
+                          "el": ".swiper-pagination",
+                          "type": "bullets",
+                          "clickable": true,
+                          "dynamicBullets": false
+                      }
+                  }'>
+            <div class="swiper-wrapper !pb-[75px] !overflow-visible">
+              <div class="swiper-slide">
+                <div
+                  class="p-6 rounded-[30px] text-center hover:shadow-[0px_0px_152px_20px_#edf2f7] transition duration-300 ease-in-out border-2 border-[#E3E3E3] border-dashed hover:border-none">
+                  <img class="rounded object-contain object-center mx-auto block -mt-2 sm:-mt-8"
+                    src="./assets/images/g1.png" alt="content">
+                  <h2 class="plusJakartaSans text-[#000000] font-[500] text-[14px] sm:text-[20px] mb-4 -mt-2 sm:-mt-14">
+                    24/7 Support</h2>
+                  <p class="text-[#838383] text-[11px] sm:text-[13px] plusJakartaSans font-[300]">Unlimited ticket
+                    submission with quick response!</p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="p-6 rounded-[30px] text-center hover:shadow-[0px_0px_152px_20px_#edf2f7] transition duration-300 ease-in-out border-2 border-[#E3E3E3] border-dashed hover:border-none">
+                  <img class="rounded object-contain object-center mx-auto block -mt-2 sm:-mt-8"
+                    src="./assets/images/g2.png" alt="content">
+                  <h2 class="plusJakartaSans text-[#000000] font-[500] text-[14px] sm:text-[20px] mb-4 -mt-2 sm:-mt-14">
+                    24/7 Support</h2>
+                  <p class="text-[#838383] text-[11px] sm:text-[13px] plusJakartaSans font-[300]">Unlimited ticket
+                    submission with quick response!</p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="p-6 rounded-[30px] text-center hover:shadow-[0px_0px_152px_20px_#edf2f7] transition duration-300 ease-in-out border-2 border-[#E3E3E3] border-dashed hover:border-none">
+                  <img class="rounded object-contain object-center mx-auto block -mt-2 sm:-mt-8"
+                    src="./assets/images/g3.png" alt="content">
+                  <h2 class="plusJakartaSans text-[#000000] font-[500] text-[14px] sm:text-[20px] mb-4 -mt-2 sm:-mt-14">
+                    24/7 Support</h2>
+                  <p class="text-[#838383] text-[11px] sm:text-[13px] plusJakartaSans font-[300]">Unlimited ticket
+                    submission with quick response!</p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="p-6 rounded-[30px] text-center hover:shadow-[0px_0px_152px_20px_#edf2f7] transition duration-300 ease-in-out border-2 border-[#E3E3E3] border-dashed hover:border-none">
+                  <img class="rounded object-contain object-center mx-auto block -mt-2 sm:-mt-8"
+                    src="./assets/images/g4.png" alt="content">
+                  <h2 class="plusJakartaSans text-[#000000] font-[500] text-[14px] sm:text-[20px] mb-4 -mt-2 sm:-mt-14">
+                    24/7 Support</h2>
+                  <p class="text-[#838383] text-[11px] sm:text-[13px] plusJakartaSans font-[300]">Unlimited ticket
+                    submission with quick response!</p>
+                </div>
+              </div>
+
+
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="content-section-2.5">
+        <!-- Container -->
+        <div
+          class="mx-auto mt-20 mb-20 max-w-7xl px-4 md:px-10 md:px-10 md:py-10 bg-[url(../images/bgsectri.png)] bg-no-repeat rounded-[35px] relative">
+          <img class="absolute top-[-50px] md:top-[-75px] right-[-75px] md:right-[-50px] z-10 w-[300px] md:w-auto"
+            src="./assets/images/notebook.png" alt="">
+
+          <!-- Title -->
+          <div class="flex flex-col md:flex-row w-[75%] items-center gap-0 mb-8 md:mb-12 mr-0 md:mr-10 justify-start">
+            <svg class="h-20 hidden md:block" fill="#ffffff" height="200px" width="100px" version="1.1" id="Capa_1"
+              xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+              viewBox="0 0 215.777 215.777" xml:space="preserve">
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g id="SVGRepo_iconCarrier">
+                <path
+                  d="M198.333,164.99l-17.387-17.388c0.996-0.787,1.905-1.701,2.69-2.779c3.987-5.478,3.017-12.68,2.16-19.033 c-0.541-4.014-1.101-8.163-0.249-10.785c0.784-2.415,3.587-5.327,6.299-8.144c4.536-4.713,9.677-10.054,9.677-17.098 s-5.141-12.386-9.677-17.098c-2.711-2.816-5.515-5.729-6.298-8.143c-0.853-2.623-0.293-6.773,0.248-10.787 c0.856-6.354,1.827-13.555-2.159-19.032c-4.024-5.529-11.215-6.828-17.559-7.973c-3.951-0.714-8.037-1.451-10.213-3.035 c-2.125-1.546-4.062-5.169-5.934-8.673c-3.062-5.726-6.53-12.215-13.119-14.354C135.445,0.226,133.982,0,132.464,0 c-4.885,0-9.621,2.278-14.201,4.48c-3.706,1.783-7.538,3.626-10.397,3.626c-2.86,0-6.691-1.843-10.397-3.626 C92.888,2.278,88.153,0,83.267,0c-1.518,0-2.98,0.226-4.348,0.669C72.331,2.809,68.861,9.298,65.8,15.024 c-1.872,3.503-3.809,7.125-5.933,8.671c-2.176,1.584-6.262,2.321-10.213,3.035c-6.344,1.145-13.534,2.443-17.56,7.974 c-3.986,5.478-3.016,12.679-2.159,19.031c0.541,4.014,1.101,8.164,0.248,10.787c-0.783,2.414-3.587,5.327-6.298,8.144 c-4.536,4.713-9.677,10.054-9.677,17.098c0,7.043,5.141,12.384,9.676,17.096c2.712,2.817,5.516,5.73,6.299,8.145 c0.853,2.623,0.293,6.773-0.248,10.786c-0.856,6.354-1.827,13.555,2.159,19.032c0.792,1.089,1.71,2.008,2.717,2.8L17.444,164.99 c-4.675,4.676-3.81,8.895-3.22,10.491c0.589,1.597,2.67,5.367,9.261,5.887l17.144,1.354c3.045,0.241,5.926,3.122,6.166,6.166 l1.354,17.145c0.567,7.192,5,9.745,8.623,9.745h0.001c1.847,0,4.691-0.643,7.754-3.705l40.059-40.058 c1.178-0.363,2.29-0.594,3.28-0.594c1.009,0,2.143,0.238,3.345,0.613l40.039,40.039c3.062,3.063,5.906,3.705,7.754,3.705 c3.623,0,8.056-2.552,8.624-9.745l1.354-17.144c0.241-3.045,3.122-5.926,6.165-6.167l17.146-1.354 c6.591-0.52,8.672-4.29,9.261-5.887C202.143,173.885,203.008,169.666,198.333,164.99z M124.585,99.641l10.221,31.378l-26.759-19.481 l-26.759,19.422L91.51,99.651L64.751,80.357h33.076l10.221-31.457l10.221,31.457h33.076L124.585,99.641z">
+                </path>
+              </g>
+            </svg>
+            <h2 class="text-[20px] md:text-[32px] text-white plusJakartaSans mt-10 md:mt-0">
+              <span class="block font-[100]">Products & </span>
+              <span class="block font-bold">Our Services</span>
+            </h2>
+
+          </div>
+          <div class="swiper swiper-features-1" data-swiper='{
+                      "slidesPerView": 2,
+                      "spaceBetween": 14,
+                      "centeredSlides": false,
+                      "loop": true,
+                      "autoplay": {
+                          "delay": 5000,
+                          "disableOnInteraction": false
+                      },
+                      "breakpoints": {
+                          "320": {
+                              "slidesPerView": 2
+                          },
+                          "640": {
+                              "slidesPerView": 3
+                          },
+                          "1024": {
+                              "slidesPerView": 5
+                          }
+                      }
+                  }'>
+            <div class="swiper-wrapper mt-[20px] pb-[20px] !overflow-visible">
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex flex-col gap-2 justify-center">
+                    <svg class="h-14 md:h-20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none">
+                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                      <g id="SVGRepo_iconCarrier">
+                        <path fill="#fff"
+                          d="M8.294 1c-.09 0-.184.005-.28.012-2.465.194-1.811 2.804-1.85 3.674-.043.637-.174 1.14-.612 1.762-.516.613-1.24 1.604-1.584 2.637-.162.485-.24.982-.167 1.452a.247.247 0 00-.064.079c-.152.156-.263.35-.387.49-.116.115-.283.155-.465.232-.183.08-.384.157-.504.397a.78.78 0 00-.077.351c0 .116.016.234.032.313.034.233.068.425.023.566-.145.396-.163.668-.062.865.102.195.313.275.549.351.472.117 1.114.079 1.618.35.54.272 1.088.39 1.526.274.307-.067.566-.27.705-.552.342-.001.717-.157 1.318-.194.408-.034.918.155 1.503.116.015.078.037.116.067.194l.001.002c.229.454.65.66 1.1.625.45-.035.928-.313 1.316-.762.368-.446.982-.632 1.387-.877.203-.116.367-.273.379-.497.013-.234-.117-.473-.417-.803v-.056l-.002-.002c-.099-.117-.145-.312-.197-.54-.05-.234-.106-.459-.287-.61h-.001c-.035-.032-.072-.04-.11-.08a.208.208 0 00-.11-.037c.25-.745.153-1.487-.102-2.154-.31-.823-.854-1.54-1.269-2.032-.464-.587-.919-1.142-.91-1.965.016-1.255.138-3.578-2.067-3.581zm.309 1.986h.007c.125 0 .231.036.34.116a.89.89 0 01.256.31c.062.152.093.268.097.423 0-.012.004-.023.004-.035v.061a.05.05 0 01-.003-.012l-.002-.014c-.001.142-.03.282-.087.412a.556.556 0 01-.125.195.415.415 0 00-.051-.024c-.06-.027-.115-.038-.166-.078a.765.765 0 00-.128-.038c.03-.035.085-.078.107-.116a.69.69 0 00.051-.234V3.94a.706.706 0 00-.035-.233c-.027-.079-.06-.117-.107-.195-.05-.038-.098-.077-.156-.077h-.01c-.054 0-.102.018-.152.077a.467.467 0 00-.12.195.688.688 0 00-.052.234v.01c0 .053.004.105.011.156-.112-.039-.255-.078-.354-.117a.954.954 0 01-.01-.117V3.86a1.034 1.034 0 01.087-.448.63.63 0 01.251-.31.575.575 0 01.347-.117zm-1.728.035h.02c.084 0 .158.028.234.078a.806.806 0 01.2.272c.053.116.082.233.09.389v.002a.856.856 0 01-.002.155v.047l-.048.014c-.089.032-.16.079-.23.117a.633.633 0 00.002-.156V3.93c-.007-.078-.023-.117-.047-.194a.358.358 0 00-.097-.156.145.145 0 00-.107-.037h-.012c-.042.003-.076.023-.109.077a.322.322 0 00-.07.157.55.55 0 00-.013.193v.008c.007.08.021.117.047.195a.363.363 0 00.096.157c.006.005.012.01.02.014-.04.033-.068.04-.102.079a.177.177 0 01-.077.04 1.53 1.53 0 01-.16-.235 1.034 1.034 0 01-.09-.389c-.01-.132.005-.264.046-.39a.834.834 0 01.165-.312c.075-.077.152-.116.244-.116zm.799.995c.194 0 .428.038.71.233.17.116.304.157.613.273h.002c.149.079.236.155.279.232v-.076a.333.333 0 01.009.274c-.072.18-.301.375-.62.491v.001c-.156.08-.292.195-.452.272-.161.078-.343.17-.59.155a.664.664 0 01-.262-.039 2.077 2.077 0 01-.188-.115c-.113-.079-.211-.194-.357-.271v-.003h-.003c-.233-.144-.359-.299-.4-.414-.04-.157-.003-.275.113-.35.13-.08.221-.159.282-.197.06-.043.083-.059.102-.076h.001v-.002c.099-.117.255-.274.49-.35.08-.021.171-.038.272-.038h-.001zm1.633 1.25c.21.826.698 2.026 1.012 2.609.167.311.5.967.643 1.764.091-.003.193.01.3.037.376-.975-.319-2.022-.636-2.314-.128-.116-.135-.195-.071-.195.344.312.796.917.96 1.608.075.312.093.644.012.974.039.017.079.035.12.04.601.311.824.547.717.896v-.025c-.035-.002-.07 0-.105 0h-.01c.089-.272-.106-.481-.62-.714-.534-.233-.96-.196-1.033.271-.005.025-.008.039-.01.079-.04.013-.082.03-.123.037-.25.157-.386.39-.462.693-.076.31-.1.674-.12 1.09v.002c-.011.195-.099.489-.186.787-.875.626-2.088.897-3.12.195a1.543 1.543 0 00-.234-.31.846.846 0 00-.16-.195.963.963 0 00.27-.04.359.359 0 00.184-.194c.063-.156 0-.407-.201-.678-.201-.273-.543-.58-1.043-.888-.368-.233-.575-.507-.671-.814-.096-.312-.083-.633-.009-.96.143-.624.51-1.23.743-1.611.063-.038.022.078-.238.568-.23.438-.665 1.456-.07 2.248.022-.578.15-1.146.377-1.678.329-.745 1.016-2.044 1.07-3.073.029.021.127.08.17.118.126.078.22.194.343.271a.694.694 0 00.511.196l.065.003c.24 0 .425-.078.581-.156.17-.078.304-.195.432-.233h.003c.272-.08.487-.235.609-.409zm1.275 5.225c.021.35.2.726.514.803.343.078.837-.194 1.045-.446l.123-.006c.184-.004.337.006.494.156l.002.002c.121.116.178.31.228.511.05.233.09.455.239.622.283.307.376.528.37.665l.003-.004v.01l-.002-.007c-.009.153-.108.231-.29.347-.368.234-1.02.416-1.434.916-.36.43-.8.665-1.188.695-.387.03-.721-.117-.918-.524l-.003-.002c-.122-.233-.07-.597.033-.985.103-.39.25-.784.27-1.107.022-.417.044-.779.114-1.058.07-.271.18-.465.374-.574l.026-.013v-.001zm-6.308.028h.006a.53.53 0 01.091.009c.22.032.412.194.597.438l.53.97.003.003c.141.31.44.62.693.955.253.348.45.66.425.915v.004c-.033.434-.28.67-.656.755-.376.079-.887 0-1.397-.27-.565-.314-1.235-.274-1.667-.352-.215-.039-.355-.117-.421-.233-.064-.117-.066-.352.071-.718v-.002l.002-.002c.068-.195.017-.439-.016-.652-.032-.234-.049-.414.025-.549.093-.194.23-.233.402-.31.172-.08.374-.118.534-.275h.001c.15-.157.26-.351.39-.49.11-.117.222-.196.387-.196zM8.45 5.226c-.254.117-.551.312-.868.312-.316 0-.566-.155-.747-.272-.09-.078-.163-.156-.217-.195-.096-.078-.084-.194-.044-.194.064.01.076.078.117.117.056.038.125.116.21.194.17.116.396.272.68.272.283 0 .615-.156.816-.272.114-.078.26-.194.378-.272.09-.08.087-.156.163-.156.074.01.02.078-.086.194-.13.098-.264.189-.403.273zm-.631-.923V4.29c-.004-.012.007-.024.017-.03.043-.024.105-.015.151.003.037 0 .094.04.088.079-.004.029-.05.038-.079.038-.032 0-.054-.025-.082-.04-.03-.01-.085-.004-.095-.037zm-.322 0c-.011.034-.066.028-.097.038-.027.015-.05.04-.081.04-.03 0-.076-.012-.08-.04-.005-.038.052-.077.088-.077.047-.018.107-.028.151-.003.011.005.021.017.018.029v.012h.001z">
+                        </path>
+                      </g>
+                    </svg>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      Linux Hosting
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-sr-luggage-rolling text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                    <a href="#"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      View
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex flex-col gap-2 justify-center">
+                    <svg class="h-14 md:h-20" fill="#ffffff" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
+                      enable-background="new 0 0 512 512" xml:space="preserve">
+                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                      <g id="SVGRepo_iconCarrier">
+                        <g id="5151e0c8492e5103c096af88a51f5fb6">
+                          <path display="inline"
+                            d="M256,0.5C115.117,0.5,0.5,115.109,0.5,255.992C0.5,396.874,115.117,511.5,256,511.5 c140.879,0,255.5-114.626,255.5-255.508C511.5,115.109,396.879,0.5,256,0.5z M26.287,255.992c0-33.306,7.145-64.923,19.89-93.488 l109.582,300.225C79.117,425.502,26.287,346.914,26.287,255.992z M256,485.722c-22.547,0-44.309-3.307-64.898-9.361l68.932-200.274 l70.604,193.446c0.466,1.135,1.035,2.179,1.646,3.165C308.406,481.102,282.748,485.722,256,485.722z M287.659,148.286 c13.827-0.724,26.29-2.179,26.29-2.179c12.376-1.464,10.916-19.658-1.468-18.93c0,0-37.207,2.919-61.23,2.919 c-22.568,0-60.494-2.919-60.494-2.919c-12.388-0.728-13.839,18.198-1.456,18.93c0,0,11.715,1.455,24.095,2.179l35.784,98.063 l-50.277,150.767l-83.649-248.83c13.84-0.724,26.286-2.179,26.286-2.179c12.372-1.464,10.912-19.658-1.468-18.93 c0,0-37.198,2.919-61.222,2.919c-4.309,0-9.386-0.108-14.784-0.283C105.141,67.457,175.745,26.274,256,26.274 c59.8,0,114.251,22.868,155.121,60.315c-0.989-0.058-1.958-0.183-2.978-0.183c-22.563,0-38.574,19.653-38.574,40.771 c0,18.93,10.92,34.948,22.564,53.874c8.737,15.299,18.938,34.953,18.938,63.355c0,19.657-7.56,42.475-17.479,74.259l-22.917,76.554 L287.659,148.286z M371.486,454.545l70.163-202.861c13.104-32.77,17.47-58.977,17.47-82.272c0-8.458-0.558-16.31-1.547-23.625 c17.932,32.715,28.137,70.262,28.137,110.205C485.709,340.738,439.782,414.727,371.486,454.545z">
+                          </path>
+                        </g>
+                      </g>
+                    </svg>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      WordPress
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-sr-luggage-rolling text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                    <a href="#"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      View
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex flex-col gap-2 justify-center">
+                    <svg class="h-14 md:h-20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                      <g id="SVGRepo_iconCarrier">
+                        <path
+                          d="M13 21H6C4.11438 21 3.17157 21 2.58579 20.4142C2 19.8284 2 18.8856 2 17C2 15.1144 2 14.1716 2.58579 13.5858C3.17157 13 4.11438 13 6 13H18C19.8856 13 20.8284 13 21.4142 13.5858C22 14.1716 22 15.1144 22 17C22 18.8856 22 19.8284 21.4142 20.4142C20.8284 21 19.8856 21 18 21H17"
+                          stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path
+                          d="M11 2H18C19.8856 2 20.8284 2 21.4142 2.58579C22 3.17157 22 4.11438 22 6C22 7.88562 22 8.82843 21.4142 9.41421C20.8284 10 19.8856 10 18 10H6C4.11438 10 3.17157 10 2.58579 9.41421C2 8.82843 2 7.88562 2 6C2 4.11438 2 3.17157 2.58579 2.58579C3.17157 2 4.11438 2 6 2H7"
+                          stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path d="M11 6H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path d="M6 6H8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path d="M11 17H18" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
+                        <path d="M6 17H8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
+                      </g>
+                    </svg>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      Dedicated Server
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-sr-luggage-rolling text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                    <a href="#"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      View
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex flex-col gap-2 justify-center">
+                    <svg class="h-14 md:h-20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                      <g id="SVGRepo_iconCarrier">
+                        <path
+                          d="M22 17.5L21.3083 7.46975C21.1997 5.89504 21.1454 5.10768 20.8041 4.51082C20.5036 3.98533 20.0512 3.56304 19.5062 3.29942C18.8873 3 18.0981 3 16.5196 3H7.48037C5.90191 3 5.11268 3 4.49376 3.29942C3.94884 3.56304 3.49642 3.98533 3.19594 4.51082C2.85464 5.10768 2.80034 5.89503 2.69174 7.46975L2 17.5M22 17.5C22 19.433 20.433 21 18.5 21H5.5C3.567 21 2 19.433 2 17.5M22 17.5C22 15.567 20.433 14 18.5 14H5.5C3.567 14 2 15.567 2 17.5M6 17.5H6.01M12 17.5H18"
+                          stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </g>
+                    </svg>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      Virtual Server
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-sr-luggage-rolling text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                    <a href="#"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      View
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex flex-col gap-2 justify-center">
+                    <svg class="h-14 md:h-20" viewBox="0 -51.5 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#ffffff">
+                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                      <g id="SVGRepo_iconCarrier">
+                        <g fill-rule="evenodd">
+                          <path
+                            d="M232.137523,0 L23.7592719,0 C10.5720702,0 -0.103257595,10.7799647 0.000639559736,23.862498 L0.000639559736,103.404247 C0.000639559736,116.591115 10.6767385,127.266612 23.8639402,127.266612 L122.558181,127.266612 L167.667206,152.384995 L157.410382,127.266612 L232.137523,127.266612 C245.325059,127.266612 255.999888,116.591115 255.999888,103.404247 L255.999888,23.862498 C255.999888,10.6752964 245.325059,0 232.137523,0 Z M19.3640061,18.4201481 C16.4334946,18.6294847 14.2355942,19.6761007 12.7703719,21.6645976 C11.3051496,23.5484931 10.781875,25.9556632 11.095813,28.6768382 C17.2707741,67.9247058 23.027062,94.4034429 28.3647436,108.113986 C30.4579757,113.137395 32.8651458,115.5451 35.690989,115.335764 C40.086656,115.021425 45.3196694,108.951332 51.4946305,97.1248185 C54.73908,90.4260478 59.7628237,80.3792294 66.5657276,66.9823567 C72.2170797,86.762992 79.9618646,101.625221 89.6956814,111.567705 C92.417057,114.393415 95.2427665,115.649434 97.9634733,115.440098 C100.371178,115.230761 102.254539,113.974742 103.510558,111.672039 C104.557241,109.683676 104.975914,107.380974 104.766578,104.764601 C104.138568,95.2407893 105.080917,81.9489193 107.69729,64.8892584 C110.417997,47.3063898 113.767382,34.6424627 117.849111,27.1069476 C118.686458,25.5370569 119.000128,23.9670994 118.895794,22.0832708 C118.686458,19.6760338 117.639775,17.6875369 115.651411,16.1176463 C113.663048,14.5477557 111.46468,13.8151445 109.057643,14.0244142 C106.022597,14.2337508 103.719895,15.6989731 102.150205,18.6294847 C95.6614396,30.4560654 91.0560348,49.6088916 88.335328,76.1924977 C84.3579328,66.145211 81.0085475,54.3185634 78.3921746,40.3987506 C77.2411578,34.2238564 74.4154483,31.2933449 69.8100434,31.6073497 C66.670329,31.8166194 64.0538892,33.9098515 61.9606572,37.8869122 L39.0401069,81.5302462 C35.2723159,66.3544807 31.7138615,47.8296643 28.4694119,25.9556632 C27.7368007,20.5133802 24.7016209,18.0014749 19.3640061,18.4201481 Z M221.044022,25.9559976 C228.475136,27.5259551 234.022221,31.5030159 237.789611,38.0965832 C241.138996,43.7482697 242.81302,50.5511737 242.81302,58.7146317 C242.81302,69.4943957 240.092314,79.3325464 234.649562,88.3333508 C228.370134,98.7995112 220.206676,104.032257 210.054854,104.032257 C208.275828,104.032257 206.391799,103.82292 204.402767,103.404247 C196.972321,101.834557 191.425236,97.857831 187.657177,91.264063 C184.308461,85.5076413 182.633768,78.6002028 182.633768,70.5410787 C182.633768,59.7612478 185.355144,49.923164 190.797226,41.0270948 C197.181658,30.5610681 205.345116,25.3280548 215.392603,25.3280548 C217.171629,25.3280548 219.055659,25.5373913 221.044022,25.9559976 Z M216.648622,82.5769291 C220.521015,79.1232099 223.137388,73.9947979 224.602744,67.0873594 C225.021417,64.6802562 225.335087,62.0637496 225.335087,59.3425746 C225.335087,56.3074616 224.707078,53.0630121 223.451058,49.8184957 C221.881368,45.7367667 219.788002,43.5389332 217.275963,43.0155917 C213.508574,42.2829805 209.845518,44.3762126 206.391799,49.5045577 C203.566089,53.4816184 201.786394,57.6680157 200.844713,61.9590813 C200.321038,64.3663182 200.111701,66.9830255 200.111701,69.5993984 C200.111701,72.6344445 200.739711,75.8788272 201.99573,79.1232099 C203.566089,83.2049389 205.658786,85.4026386 208.170825,85.9263145 C210.787198,86.4493215 213.612908,85.2983047 216.648622,82.5769291 Z M172.167608,38.0965832 C168.399549,31.5030159 162.74813,27.5259551 155.422019,25.9559976 C153.432987,25.5373913 151.549626,25.3280548 149.769931,25.3280548 C139.723112,25.3280548 131.559654,30.5610681 125.175223,41.0270948 C119.732472,49.923164 117.011765,59.7612478 117.011765,70.5410787 C117.011765,78.6002028 118.686458,85.5076413 122.035174,91.264063 C125.803233,97.857831 131.350318,101.834557 138.780763,103.404247 C140.769126,103.82292 142.653156,104.032257 144.432851,104.032257 C154.584672,104.032257 162.74813,98.7995112 169.027559,88.3333508 C174.47031,79.3325464 177.191017,69.4943957 177.191017,58.7146317 C177.191017,50.5511737 175.516324,43.7482697 172.167608,38.0965832 Z M158.980072,67.0873594 C157.515384,73.9947979 154.898343,79.1232099 151.02595,82.5769291 C147.990904,85.2983047 145.165195,86.4493215 142.548822,85.9263145 C140.036783,85.4026386 137.943417,83.2049389 136.373727,79.1232099 C135.117707,75.8788272 134.489698,72.6344445 134.489698,69.5993984 C134.489698,66.9830255 134.699034,64.3663182 135.22271,61.9590813 C136.16439,57.6680157 137.943417,53.4816184 140.769126,49.5045577 C144.223514,44.3762126 147.88657,42.2829805 151.65396,43.0155917 C154.165999,43.5389332 156.259365,45.7367667 157.829055,49.8184957 C159.085074,53.0630121 159.713084,56.3074616 159.713084,59.3425746 C159.713084,62.0637496 159.503748,64.6802562 158.980072,67.0873594 Z"
+                            fill="#fff"> </path>
+                        </g>
+                      </g>
+                    </svg>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      WooCommerce
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-sr-luggage-rolling text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                    <a href="#"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      View
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex flex-col gap-2 justify-center">
+                    <svg class="h-14 md:h-20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                      <g id="SVGRepo_iconCarrier">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M6.5 3.57143C5.78277 3.57143 4.77634 3.74256 4.09054 3.88071C4.00982 3.89696 3.94486 3.96042 3.93067 4.05126C3.79347 4.92993 3.58824 6.43203 3.58824 7.5C3.58824 8.56797 3.79347 10.0701 3.93067 10.9487C3.94486 11.0396 4.00982 11.103 4.09054 11.1193C4.77634 11.2574 5.78277 11.4286 6.5 11.4286C7.21723 11.4286 8.22366 11.2574 8.90946 11.1193C8.99018 11.103 9.05514 11.0396 9.06933 10.9487C9.20653 10.0701 9.41177 8.56797 9.41177 7.5C9.41177 6.43203 9.20653 4.92993 9.06933 4.05126C9.05514 3.96042 8.99018 3.89696 8.90946 3.88071C8.22366 3.74256 7.21723 3.57143 6.5 3.57143ZM3.77369 2.34087C4.46212 2.20219 5.60739 2 6.5 2C7.39261 2 8.53788 2.20219 9.22631 2.34087C9.9687 2.49041 10.5249 3.08082 10.6389 3.81133C10.7759 4.68826 11 6.29813 11 7.5C11 8.70187 10.7759 10.3117 10.6389 11.1887C10.5249 11.9192 9.9687 12.5096 9.22631 12.6591C8.53788 12.7978 7.39261 13 6.5 13C5.60739 13 4.46212 12.7978 3.77369 12.6591C3.0313 12.5096 2.47513 11.9192 2.36106 11.1887C2.22412 10.3117 2 8.70187 2 7.5C2 6.29813 2.22412 4.68826 2.36106 3.81133C2.47513 3.08082 3.0313 2.49041 3.77369 2.34087Z"
+                          fill="#fff"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M17.5 20.4286C16.7828 20.4286 15.7763 20.2574 15.0905 20.1193C15.0098 20.103 14.9449 20.0396 14.9307 19.9487C14.7935 19.0701 14.5882 17.568 14.5882 16.5C14.5882 15.432 14.7935 13.9299 14.9307 13.0513C14.9449 12.9604 15.0098 12.897 15.0905 12.8807C15.7763 12.7426 16.7828 12.5714 17.5 12.5714C18.2172 12.5714 19.2237 12.7426 19.9095 12.8807C19.9902 12.897 20.0551 12.9604 20.0693 13.0513C20.2065 13.9299 20.4118 15.432 20.4118 16.5C20.4118 17.568 20.2065 19.0701 20.0693 19.9487C20.0551 20.0396 19.9902 20.103 19.9095 20.1193C19.2237 20.2574 18.2172 20.4286 17.5 20.4286ZM14.7737 21.6591C15.4621 21.7978 16.6074 22 17.5 22C18.3926 22 19.5379 21.7978 20.2263 21.6591C20.9687 21.5096 21.5249 20.9192 21.6389 20.1887C21.7759 19.3117 22 17.7019 22 16.5C22 15.2981 21.7759 13.6883 21.6389 12.8113C21.5249 12.0808 20.9687 11.4904 20.2263 11.3409C19.5379 11.2022 18.3926 11 17.5 11C16.6074 11 15.4621 11.2022 14.7737 11.3409C14.0313 11.4904 13.4751 12.0808 13.3611 12.8113C13.2241 13.6883 13 15.2981 13 16.5C13 17.7019 13.2241 19.3117 13.3611 20.1887C13.4751 20.9192 14.0313 21.5096 14.7737 21.6591Z"
+                          fill="#fff"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M6.5 16.6154C5.73888 16.6154 4.66241 16.7965 3.98316 16.9294C3.90741 16.9443 3.86241 16.9941 3.84775 17.0469C3.71755 17.5158 3.58824 18.0994 3.58824 18.5C3.58824 18.9006 3.71755 19.4842 3.84775 19.9531C3.86241 20.0059 3.90741 20.0557 3.98316 20.0706C4.66241 20.2035 5.73888 20.3846 6.5 20.3846C7.26112 20.3846 8.33759 20.2035 9.01684 20.0706C9.09259 20.0557 9.13759 20.0059 9.15225 19.9531C9.28245 19.4842 9.41177 18.9006 9.41177 18.5C9.41177 18.0994 9.28245 17.5158 9.15225 17.0469C9.13759 16.9941 9.09259 16.9443 9.01684 16.9294C8.33759 16.7965 7.26112 16.6154 6.5 16.6154ZM3.68301 15.3432C4.36186 15.2103 5.57165 15 6.5 15C7.42835 15 8.63814 15.2103 9.31699 15.3432C9.95957 15.4689 10.4966 15.9447 10.6807 16.6079C10.8134 17.0857 11 17.857 11 18.5C11 19.143 10.8134 19.9143 10.6807 20.3921C10.4966 21.0553 9.95957 21.5311 9.31699 21.6568C8.63814 21.7897 7.42835 22 6.5 22C5.57165 22 4.36186 21.7897 3.68301 21.6568C3.04043 21.5311 2.50344 21.0553 2.31929 20.3921C2.18661 19.9143 2 19.143 2 18.5C2 17.857 2.18661 17.0857 2.31929 16.6079C2.50344 15.9447 3.04043 15.4689 3.68301 15.3432Z"
+                          fill="#fff"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M17.5 7.38462C16.7389 7.38462 15.6624 7.20353 14.9832 7.07057C14.9074 7.05575 14.8624 7.00592 14.8477 6.95312C14.7176 6.4842 14.5882 5.90057 14.5882 5.5C14.5882 5.09943 14.7176 4.5158 14.8477 4.04688C14.8624 3.99408 14.9074 3.94425 14.9832 3.92943C15.6624 3.79647 16.7389 3.61538 17.5 3.61538C18.2611 3.61538 19.3376 3.79647 20.0168 3.92943C20.0926 3.94425 20.1376 3.99408 20.1523 4.04688C20.2824 4.5158 20.4118 5.09943 20.4118 5.5C20.4118 5.90057 20.2824 6.4842 20.1523 6.95312C20.1376 7.00592 20.0926 7.05575 20.0168 7.07057C19.3376 7.20353 18.2611 7.38462 17.5 7.38462ZM14.683 8.65685C15.3619 8.78973 16.5717 9 17.5 9C18.4283 9 19.6381 8.78973 20.317 8.65685C20.9596 8.53107 21.4966 8.05534 21.6807 7.39214C21.8134 6.91427 22 6.14299 22 5.5C22 4.85701 21.8134 4.08573 21.6807 3.60786C21.4966 2.94466 20.9596 2.46893 20.317 2.34315C19.6381 2.21027 18.4283 2 17.5 2C16.5717 2 15.3619 2.21027 14.683 2.34315C14.0404 2.46893 13.5034 2.94466 13.3193 3.60786C13.1866 4.08573 13 4.85701 13 5.5C13 6.14299 13.1866 6.91427 13.3193 7.39214C13.5034 8.05534 14.0404 8.53107 14.683 8.65685Z"
+                          fill="#fff"></path>
+                      </g>
+                    </svg>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      DevOps Services
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-sr-luggage-rolling text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                    <a href="#"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      View
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="content-section-3">
+        <div class="mx-auto w-full max-w-7xl px-5 py-16 md:px-10">
+          <div class="grid items-center gap-8 md:grid-cols-2 md:gap-20">
+            <!-- Item -->
+            <div class="">
+              <img class="w-[83.98px]" src="./assets/images/Frame 47712.svg" alt="">
+              <!-- Hero Title -->
+              <h1 class="mb-8 text-4xl font-bold md:text-6xl md:leading-tight plusJakartaSans">
+                <span class="text-[36px] md:text-[72px] font-[200]">Unique Features</span>
+                <br>
+                <span class="text-[36px] md:text-[72px] font-[700]"> Of Services </span>
+                <img class="mr-16 mt-4 lg:mt-1" src="./assets/images/Vector 8.svg" alt="">
+              </h1>
+              <p class="mb-6 max-w-lg text-[12px] md:text-[14px] text-gray-500 md:mb-10 lg:mb-12 plusJakartaSans">
+                We provide an unparalleled web hosting experience by offering high-speed, reliable hosting services
+                tailored to your needs.
+              </p>
+              <!-- Hero Button -->
+              <div class="flex items-center">
+                <img class="inline-block float-right mx-2 mt-1" src="./assets/images/outerline.svg" alt="">
+                <a href="linux-hosting.html"
+                  class="items-center rounded-2xl px-2 md:px-4 py-4 text-[#000000] plusJakartaSans font-[300] bg-[#632AFF] text-white text-[12px] md:text-[14px]">
+
+                  View Services
+                  <img class="hidden md:inline-block float-right mx-1 mt-0" src="./assets/images/Vectorbutton2.svg"
+                    alt="">
+                  <img class="hidden md:inline-block float-right mx-2 mt-1" src="./assets/images/innerline.svg" alt="">
+
+                </a>
+                <a href="javascript:void(0);" class="flex max-w-full items-center font-bold">
+
+                  <p class="text-[#555555] mx-8 plusJakartaSans font-[300] text-[12px] md:text-[14px]">Our Features
+                    <img class="hidden md:inline-block float-right mx-2 mt-0" src="./assets/images/Vectorbutton3.svg"
+                      alt="">
+                  </p>
+                </a>
+              </div>
+            </div>
+            <!-- Item -->
+
+            <!-- Item -->
+            <div class="">
+              <ul class="grid max-w-2xl grid-cols-1 md:grid-cols-2 gap-2 sm:gap-8 md:max-w-none">
+                <li
+                  class="flex flex-col p-6 shadow-[0px_0px_152px_20px_#edf2f7] rounded-[30px] md:transform md:rotate-[2deg]">
+                  <div class="flex gap-0 md:gap-1">
+                    <img src="./assets/images/s1.png" alt="" class="basis-1/3 max-w-[60%]" />
+                    <div class="basis-2/3 relative top-[0px]">
+                      <p class="font-[600] text-[13px] md:text-[16px] clashDisplay">Hosting</p>
+                      <p class="plusJakartaSans font-[300] text-[#838383] text-[11px] md:text-[14px]">$10 / Month</p>
+                    </div>
+
+                  </div>
+                  <p class="text-[#838383] text-[11px] md:text-[13px] plusJakartaSans font-[300] mt-0 md:-mt-6">
+                    Linux hosting with unlimited resources and 24/7 support
+                    Linux and Windows servers with modern hardware and specialized support
+                  </p>
+                </li>
+                <li
+                  class="flex flex-col p-6 shadow-[0px_0px_152px_20px_#edf2f7] rounded-[30px] md:transform md:rotate-[-3deg]">
+                  <div class="flex gap-0 md:gap-1">
+                    <img src="./assets/images/s2.png" alt="" class="basis-1/3 max-w-[60%]" />
+                    <div class="basis-2/3 relative top-[0px]">
+                      <p class="font-[600] text-[13px] md:text-[16px] clashDisplay">Hosting</p>
+                      <p class="plusJakartaSans font-[300] text-[#838383] text-[11px] md:text-[14px]">$10 / Month</p>
+                    </div>
+
+                  </div>
+                  <p class="text-[#838383] text-[11px] md:text-[13px] plusJakartaSans font-[300] mt-0 md:-mt-6">
+                    Linux hosting with unlimited resources and 24/7 support
+                    Linux and Windows servers with modern hardware and specialized support
+                  </p>
+                </li>
+                <li
+                  class="flex flex-col p-6 shadow-[0px_0px_152px_20px_#edf2f7] rounded-[30px] md:transform md:rotate-[-3deg]">
+                  <div class="flex gap-0 md:gap-1">
+                    <img src="./assets/images/s3.png" alt="" class="basis-1/3 max-w-[60%]" />
+                    <div class="basis-2/3 relative top-[0px]">
+                      <p class="font-[600] text-[13px] md:text-[16px] clashDisplay">Hosting</p>
+                      <p class="plusJakartaSans font-[300] text-[#838383] text-[11px] md:text-[14px]">$10 / Month</p>
+                    </div>
+
+                  </div>
+                  <p class="text-[#838383] text-[11px] md:text-[13px] plusJakartaSans font-[300] mt-0 md:-mt-6">
+                    Linux hosting with unlimited resources and 24/7 support
+                    Linux and Windows servers with modern hardware and specialized support
+                  </p>
+                </li>
+                <li
+                  class="flex flex-col p-6 shadow-[0px_0px_152px_20px_#edf2f7] rounded-[30px] md:transform md:rotate-[3deg]">
+                  <div class="flex gap-0 md:gap-1">
+                    <img src="./assets/images/s4.png" alt="" class="basis-1/3 max-w-[60%]" />
+                    <div class="basis-2/3 relative top-[0px]">
+                      <p class="font-[600] text-[13px] md:text-[16px] clashDisplay">Hosting</p>
+                      <p class="plusJakartaSans font-[300] text-[#838383] text-[11px] md:text-[14px]">$10 / Month</p>
+                    </div>
+
+                  </div>
+                  <p class="text-[#838383] text-[11px] md:text-[13px] plusJakartaSans font-[300] mt-0 md:-mt-6">
+                    Linux hosting with unlimited resources and 24/7 support
+                    Linux and Windows servers with modern hardware and specialized support
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <!-- Item -->
+          </div>
+        </div>
+      </section>
+
+
+      <section id="content-section-4">
+        <!-- Container -->
+        <div
+          class="mx-auto mt-20 mb-20 max-w-7xl px-4 md:px-10 md:px-10 md:py-10 bg-[#100A22] rounded-[35px] relative before:content-[''] before:absolute before:top-0 before:right-0 before:rotate-180 before:w-full before:h-full before:bg-cover before:bg-no-repeat before:rounded-[35px] before:z-0 before:bg-[url('../images/gbg.png')] after:content-[''] after:absolute after:-top-[90px] md:after:-right-[550px] after:w-[70%] after:h-[70%] after:bg-contain after:bg-no-repeat after:z-10 after:bg-[url('../images/sheyp.png')]">
+          <!-- Title -->
+          <div class="flex flex-col md:flex-row w-[75%] items-center gap-10 mb-8 md:mb-12 mr-10 justify-start">
+            <h2 class="text-[32px] text-white plusJakartaSans mt-40 md:mt-0">
+              <span class="block font-[100]">Contact Methods &</span>
+              <span class="block font-bold">Support!</span>
+            </h2>
+            <p class="mx-auto text-white plusJakartaSans">
+              From basic plans for small projects to advanced services with more professional features, all options are
+              provided with the goal of delivering the best experience and maximum productivity.
+            </p>
+          </div>
+          <div class="swiper swiper-features-1" data-swiper='{
+                      "slidesPerView": 2,
+                      "spaceBetween": 14,
+                      "centeredSlides": false,
+                      "loop": true,
+                      "autoplay": {
+                          "delay": 2500,
+                          "disableOnInteraction": false
+                      },
+                      "breakpoints": {
+                          "320": {
+                              "slidesPerView": 2
+                          },
+                          "640": {
+                              "slidesPerView": 3
+                          },
+                          "1024": {
+                              "slidesPerView": 5
+                          }
+                      }
+                  }'>
+            <div class="swiper-wrapper mt-[20px] pb-[20px] !overflow-visible">
+     
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex gap-2 justify-center">
+                    <i class="fi fi-rr-phone-call relative top-1 text-white text-[20px] text-center"></i>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      Phone
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+
+                    <a href="contact-us.html"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      Contact
+                    </a>
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-rr-arrow-small-right text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex gap-2 justify-center">
+                    <i class="fi fi-brands-whatsapp relative top-1 text-white text-[20px] text-center"></i>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      WhatsApp
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+
+                    <a href="contact-us.html"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      Contact
+                    </a>
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-rr-arrow-small-right text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex gap-2 justify-center">
+                    <i class="fi fi-brands-telegram relative top-1 text-white text-[20px] text-center"></i>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      Telegram
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+
+                    <a href="contact-us.html"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      Contact
+                    </a>
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-rr-arrow-small-right text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>              
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex gap-2 justify-center">
+                    <i class="fi fi-rr-envelope relative top-1 text-white text-[20px] text-center"></i>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      Email
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+
+                    <a href="contact-us.html"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      Contact
+                    </a>
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-rr-arrow-small-right text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 bg-white shadow-lg w-[50px] min-h-[30px] rounded-full">
+                </div>
+                <div
+                  class="p-4 text-center bg-gray-50/5 rounded-2xl shadow-lg backdrop-blur-xl transition duration-300 ease-in-out">
+                  <div class="flex gap-2 justify-center">
+                    <i class="fi fi-brands-twitter-alt relative top-1 text-white text-[20px] text-center"></i>
+                    <p class="text-white text-[14px] md:text-[16px] plusJakartaSans font-[400]">
+                      Twitter
+                    </p>
+                  </div>
+                  <img class="my-2 mx-auto" src="./assets/images/Line 3.svg" alt="">
+                  <div class="flex gap-0 justify-center items-center">
+
+                    <a href="contact-us.html"
+                      class="text-white text-[12px] md:text-[14px] plusJakartaSans font-[300] bg-gray-50/5 hover:bg-[#fff] hover:text-[#000] px-4 py-2 rounded-full">
+                      Contact
+                    </a>
+                    <a href="#" class="bg-gray-50/5 hover:bg-[#fff] px-3 py-2 rounded-full group">
+                      <i
+                        class="fi fi-rr-arrow-small-right text-white relative top-[3px] text-[12px] md:text-[16px] group-hover:text-[#000]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>              
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="content-section-5">
+        <!-- Container -->
+        <div class="mx-auto w-full max-w-7xl py-8 md:py-16">
+          <div class="flex justify-between gap-6 md:gap-0 mb-10 items-center relative">
+            <img class="absolute left-2/3 -translate-x-1/2 top-[-170px] z-[-2]" src="./assets/images/rad.png" alt="">
+            <div>
+              <h4>
+                <span class="block text-[18px] md:text-[30px] md:text-[48px] text-[#000000] font-[100]"><img
+                    class="inline-block mr-2" src="./assets/images/beft.svg" alt="">Introduction</span>
+                <span class="block text-[16px] md:text-[56px] text-[#000000] font-[500]">Hosting</span>
+              </h4>
+            </div>
+            <div class="plusJakartaSans text-[14px] md:text-[22px] mt-14 md:mt-0">
+              <p>
+                Linux and Windows servers with modern hardware and specialized support
+              </p>
+            </div>
+          </div>
+          <div class="swiper swiper-features-1 !overflow-visible" data-swiper='{
+                    "slidesPerView": 2,
+                    "spaceBetween": 14,
+                    "loop": true,
+                    "autoplay": {
+                        "delay": 2500,
+                        "disableOnInteraction": false
+                    },
+                    "centeredSlides": false,
+                    "breakpoints": {
+                        "320": {
+                            "slidesPerView": 1.5
+                        },
+                        "640": {
+                            "slidesPerView": 3
+                        },
+                        "1024": {
+                            "slidesPerView": 4
+                        }
+                    }
+                }'>
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div
+                  class="flex flex-col rounded-[30px] bg-white shadow-[0px_0px_100px_1px_#edf2f7] px-4 py-6 relative z-0 group">
+                  <div class="flex items-center mb-3">
+                    <div
+                      class="w-12 h-12 mx-3 inline-flex items-center justify-center rounded-full bg-[#f8f6fe] text-white flex-shrink-0">
+                      <img src="./assets/images/verified.svg" alt="">
+                    </div>
+                    <h2 class="text-[#000000] text-[14px] md:text-[16px] plusJakartaSans font-[600]">License</h2>
+                  </div>
+                  <div class="flex-grow mt-2">
+                    <p class="leading-relaxed text-[10px] md:text-[14px]">
+                      Linux and Windows servers with modern hardware and specialized support
+                    </p>
+                    <div class="absolute left-[-15px] bottom-[85px] min-h-[30px] bg-[#f6f9fb] rounded-full w-[30px]">
+                    </div>
+                    <div class="absolute right-[-15px] bottom-[85px] min-h-[30px] bg-[#f6f9fb] rounded-full w-[30px]">
+                    </div>
+                    <div
+                      class="flex flex-col md:flex-row justify-between mt-8 pt-8 border-t-2 gap-2 border-[#EEEEEE] border-dashed">
+                      <div>
+                        <span class="plusJakartaSans block text-[#838383] text-[14px]">Price:</span>
+                        <span class="plusJakartaSans block text-[#000000] text-[14px] font-[500]">$40</span>
+                      </div>
+                      <a href=""
+                        class="text-[#000000] font-[400] inline-flex items-center justify-center plusJakartaSans bg-[#F8F8F8] group-hover:bg-[#632AFF] group-hover:text-white px-6 py-2 rounded-lg transition duration-300 ease-in-out">
+                        Reserve Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="flex flex-col rounded-[30px] bg-white shadow-[0px_0px_100px_1px_#edf2f7] px-4 py-6 relative z-0 group">
+                  <div class="flex items-center mb-3">
+                    <div
+                      class="w-12 h-12 mx-3 inline-flex items-center justify-center rounded-full bg-[#f8f6fe] text-white flex-shrink-0">
+                      <img src="./assets/images/verified.svg" alt="">
+                    </div>
+                    <h2 class="text-[#000000] text-[14px] md:text-[16px] plusJakartaSans font-[600]">License</h2>
+                  </div>
+                  <div class="flex-grow mt-2">
+                    <p class="leading-relaxed text-[10px] md:text-[14px]">
+                      Linux and Windows servers with modern hardware and specialized support
+                    </p>
+                    <div class="absolute left-[-15px] bottom-[85px] min-h-[30px] bg-[#f6f9fb] rounded-full w-[30px]">
+                    </div>
+                    <div class="absolute right-[-15px] bottom-[85px] min-h-[30px] bg-[#f6f9fb] rounded-full w-[30px]">
+                    </div>
+                    <div
+                      class="flex flex-col md:flex-row justify-between mt-8 pt-8 border-t-2 gap-2 border-[#EEEEEE] border-dashed">
+                      <div>
+                        <span class="plusJakartaSans block text-[#838383] text-[14px]">Price:</span>
+                        <span class="plusJakartaSans block text-[#000000] text-[14px] font-[500]">$40</span>
+                      </div>
+                      <a href=""
+                        class="text-[#000000] font-[400] inline-flex items-center justify-center plusJakartaSans bg-[#F8F8F8] group-hover:bg-[#632AFF] group-hover:text-white px-6 py-2 rounded-lg transition duration-300 ease-in-out">
+                        Reserve Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="flex flex-col rounded-[30px] bg-white shadow-[0px_0px_100px_1px_#edf2f7] px-4 py-6 relative z-0 group">
+                  <div class="flex items-center mb-3">
+                    <div
+                      class="w-12 h-12 mx-3 inline-flex items-center justify-center rounded-full bg-[#f8f6fe] text-white flex-shrink-0">
+                      <img src="./assets/images/verified.svg" alt="">
+                    </div>
+                    <h2 class="text-[#000000] text-[14px] md:text-[16px] plusJakartaSans font-[600]">License</h2>
+                  </div>
+                  <div class="flex-grow mt-2">
+                    <p class="leading-relaxed text-[10px] md:text-[14px]">
+                      Linux and Windows servers with modern hardware and specialized support
+                    </p>
+                    <div class="absolute left-[-15px] bottom-[85px] min-h-[30px] bg-[#f6f9fb] rounded-full w-[30px]">
+                    </div>
+                    <div class="absolute right-[-15px] bottom-[85px] min-h-[30px] bg-[#f6f9fb] rounded-full w-[30px]">
+                    </div>
+                    <div
+                      class="flex flex-col md:flex-row justify-between mt-8 pt-8 border-t-2 gap-2 border-[#EEEEEE] border-dashed">
+                      <div>
+                        <span class="plusJakartaSans block text-[#838383] text-[14px]">Price:</span>
+                        <span class="plusJakartaSans block text-[#000000] text-[14px] font-[500]">$40</span>
+                      </div>
+                      <a href=""
+                        class="text-[#000000] font-[400] inline-flex items-center justify-center plusJakartaSans bg-[#F8F8F8] group-hover:bg-[#632AFF] group-hover:text-white px-6 py-2 rounded-lg transition duration-300 ease-in-out">
+                        Reserve Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="flex flex-col rounded-[30px] bg-white shadow-[0px_0px_100px_1px_#edf2f7] px-4 py-6 relative z-0 group">
+                  <div class="flex items-center mb-3">
+                    <div
+                      class="w-12 h-12 mx-3 inline-flex items-center justify-center rounded-full bg-[#f8f6fe] text-white flex-shrink-0">
+                      <img src="./assets/images/verified.svg" alt="">
+                    </div>
+                    <h2 class="text-[#000000] text-[14px] md:text-[16px] plusJakartaSans font-[600]">License</h2>
+                  </div>
+                  <div class="flex-grow mt-2">
+                    <p class="leading-relaxed text-[10px] md:text-[14px]">
+                      Linux and Windows servers with modern hardware and specialized support
+                    </p>
+                    <div class="absolute left-[-15px] bottom-[85px] min-h-[30px] bg-[#f6f9fb] rounded-full w-[30px]">
+                    </div>
+                    <div class="absolute right-[-15px] bottom-[85px] min-h-[30px] bg-[#f6f9fb] rounded-full w-[30px]">
+                    </div>
+                    <div
+                      class="flex flex-col md:flex-row justify-between mt-8 pt-8 border-t-2 gap-2 border-[#EEEEEE] border-dashed">
+                      <div>
+                        <span class="plusJakartaSans block text-[#838383] text-[14px]">Price:</span>
+                        <span class="plusJakartaSans block text-[#000000] text-[14px] font-[500]">$40</span>
+                      </div>
+                      <a href=""
+                        class="text-[#000000] font-[400] inline-flex items-center justify-center plusJakartaSans bg-[#F8F8F8] group-hover:bg-[#632AFF] group-hover:text-white px-6 py-2 rounded-lg transition duration-300 ease-in-out">
+                        Reserve Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </section>
+
+
+      <section id="content-section-6">
+        <div class="mx-auto w-full max-w-7xl py-8 md:py-16">
+          <img class="w-full" src="./assets/images/banner.jpg" alt="">
+        </div>
+      </section>
+
+
+      <section id="content-section-7">
+        <!-- Container -->
+        <div class="mx-auto w-full max-w-7xl py-8 md:py-16">
+          <div class="flex justify-between mb-10 items-center flex-wrap">
+            <img class="absolute left-1/3 transform rotate-180" src="./assets/images/titleaf.png" alt="">
+            <div>
+              <h4 class="plusJakartaSans">
+                <span class="block text-[30px] md:text-[48px] text-[#000000] font-[100] mb-[30px] md:mb-0"><img
+                    class="inline-block ml-1" src="./assets/images/beft.svg" alt=""> Latest</span>
+                <span
+                  class="block block text-[28px] md:text-[48px] text-[#000000] font-[100] text-[#000000] font-[500]">Articles</span>
+              </h4>
+            </div>
+            <div class="plusJakartaSans flex flex-col md:flex-row justify-end items-center">
+              <button
+                class="swiper-button-prev items-center rounded-lg !border-[#E4E4E4] !border-[1px] px-6 py-4 mx-2 !text-[#000000] font-[400] text-[14px] md:text-[16px] mb-4 md:mb-0 !relative !left-[unset] !right-[unset] !w-[unset] !h-[unset]">
+                <img class="inline-block mr-2 transform rotate-180" src="./assets/images/right.svg" alt="">
+                Previous</button>
+              <button
+                class="swiper-button-next items-center rounded-lg px-10 py-4 mx-2 !text-[#000000] font-[400] !bg-[#632AFF] !text-white text-[14px] md:text-[16px] !relative !left-[unset] !right-[unset] !w-[unset] !h-[unset]">
+                Next <img class="inline-block ml-2 transform rotate-180" src="./assets/images/left.svg" alt=""></button>
+            </div>
+          </div>
+          <div class="swiper swiper-features-1 py-8" data-swiper='{
+                      "slidesPerView": 2,
+                      "spaceBetween": 14,
+                      "centeredSlides": false,
+                      "loop": true,
+                      "autoplay": {
+                          "delay": 2500,
+                          "disableOnInteraction": false
+                      },
+                      "navigation": {
+                        "nextEl": ".swiper-button-next",
+                        "prevEl": ".swiper-button-prev"
+                      },
+                      "breakpoints": {
+                          "320": {
+                              "slidesPerView": 2
+                          },
+                          "640": {
+                              "slidesPerView": 3
+                          },
+                          "1024": {
+                              "slidesPerView": 4
+                          }
+                      }
+                  }'>
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <!-- Item -->
+                <a href="javascript:void(0);"
+                  class="flex flex-col gap-4 rounded-[30px] bg-white shadow-border border-1 border-[#eee] p-4 hover:transform hover:-translate-y-4.5 transition-all duration-300 ">
+                  <div class="relative">
+                    <img src="./assets/images/b1.jpg" alt=""
+                      class="inline-block h-20 md:h-60 w-full rounded-[15px] md:rounded-[25px] object-cover" />
+                  </div>
+                  <div class="flex w-full flex-col gap-5">
+                    <h3 class="font-[600] plusJakartaSans text-[12px] md:text-[14px]">
+                      CPanel Tutorial for Linux Hosting
+                    </h3>
+                    <p class="font-[300] text-[12px] md:text-[14px]">
+                      What is cPanel? Who should learn how to work with cPanel?
+                    </p>
+                    <!-- Divider -->
+                    <div class="h-px w-full bg-[#F7F7F7]"></div>
+                    <div class="flex items-center">
+                      <img src="./assets/images/user.svg" alt="" class="mx-1 inline-block" />
+                      <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <h6 class="text-[#A5A5A5] text-[10px] md:text-[12px]">WHMCSCRAFT</h6>
+                        <p class="mx-2 hidden text-[#A5A5A5] text-[12px] lg:block">
+                          -
+                        </p>
+                        <p class="text-[#A5A5A5] text-[10px] md:text-[12px]">
+                          October 6, 2024
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <!-- Item -->
+                <a href="javascript:void(0);"
+                  class="flex flex-col gap-4 rounded-[30px] bg-white shadow-border border-1 border-[#eee] p-4 hover:transform hover:-translate-y-4.5 transition-all duration-300 ">
+                  <div class="relative">
+                    <img src="./assets/images/b2.jpg" alt=""
+                      class="inline-block h-20 md:h-60 w-full rounded-[15px] md:rounded-[25px] object-cover" />
+                  </div>
+                  <div class="flex w-full flex-col gap-5">
+                    <h3 class="font-[600] plusJakartaSans text-[12px] md:text-[14px]">
+                      CPanel Tutorial for Linux Hosting
+                    </h3>
+                    <p class="font-[300] text-[12px] md:text-[14px]">
+                      What is cPanel? Who should learn how to work with cPanel?
+                    </p>
+                    <!-- Divider -->
+                    <div class="h-px w-full bg-[#F7F7F7]"></div>
+                    <div class="flex items-center">
+                      <img src="./assets/images/user.svg" alt="" class="mx-1 inline-block" />
+                      <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <h6 class="text-[#A5A5A5] text-[10px] md:text-[12px]">WHMCSCRAFT</h6>
+                        <p class="mx-2 hidden text-[#A5A5A5] text-[12px] lg:block">
+                          -
+                        </p>
+                        <p class="text-[#A5A5A5] text-[10px] md:text-[12px]">
+                          October 6, 2024
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <!-- Item -->
+                <a href="javascript:void(0);"
+                  class="flex flex-col gap-4 rounded-[30px] bg-white shadow-border border-1 border-[#eee] p-4 hover:transform hover:-translate-y-4.5 transition-all duration-300 ">
+                  <div class="relative">
+                    <img src="./assets/images/b3.jpg" alt=""
+                      class="inline-block h-20 md:h-60 w-full rounded-[15px] md:rounded-[25px] object-cover" />
+                  </div>
+                  <div class="flex w-full flex-col gap-5">
+                    <h3 class="font-[600] plusJakartaSans text-[12px] md:text-[14px]">
+                      cPanel Tutorial for Linux Hosting
+                    </h3>
+                    <p class="font-[300] text-[12px] md:text-[14px]">
+                      What is cPanel? Who should learn how to work with cPanel?
+                    </p>
+                    <!-- Divider -->
+                    <div class="h-px w-full bg-[#F7F7F7]"></div>
+                    <div class="flex items-center">
+                      <img src="./assets/images/user.svg" alt="" class="mx-1 inline-block" />
+                      <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <h6 class="text-[#A5A5A5] text-[10px] md:text-[12px]">WHMCSCRAFT</h6>
+                        <p class="mx-2 hidden text-[#A5A5A5] text-[12px] lg:block">
+                          -
+                        </p>
+                        <p class="text-[#A5A5A5] text-[10px] md:text-[12px]">
+                          September 27, 2025
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <!-- Item -->
+                <a href="javascript:void(0);"
+                  class="flex flex-col gap-4 rounded-[30px] bg-white shadow-border border-1 border-[#eee] p-4 hover:transform hover:-translate-y-4.5 transition-all duration-300 ">
+                  <div class="relative">
+                    <img src="./assets/images/b4.jpg" alt=""
+                      class="inline-block h-20 md:h-60 w-full rounded-[15px] md:rounded-[25px] object-cover" />
+                  </div>
+                  <div class="flex w-full flex-col gap-5">
+                    <h3 class="font-[600] plusJakartaSans text-[12px] md:text-[14px]">
+                      cPanel Tutorial for Linux Hosting
+                    </h3>
+                    <p class="font-[300] text-[12px] md:text-[14px]">
+                      What is cPanel? Who should learn how to work with cPanel?
+                    </p>
+                    <!-- Divider -->
+                    <div class="h-px w-full bg-[#F7F7F7]"></div>
+                    <div class="flex items-center">
+                      <img src="./assets/images/user.svg" alt="" class="mx-1 inline-block" />
+                      <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <h6 class="text-[#A5A5A5] text-[10px] md:text-[12px]">WHMCSCRAFT</h6>
+                        <p class="mx-2 hidden text-[#A5A5A5] text-[12px] lg:block">
+                          -
+                        </p>
+                        <p class="text-[#A5A5A5] text-[10px] md:text-[12px]">
+                          September 27, 2025
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <!-- Item -->
+                <a href="javascript:void(0);"
+                  class="flex flex-col gap-4 rounded-[30px] bg-white shadow-border border-1 border-[#eee] p-4 hover:transform hover:-translate-y-4.5 transition-all duration-300 ">
+                  <div class="relative">
+                    <img src="./assets/images/b5.jpg" alt=""
+                      class="inline-block h-20 md:h-60 w-full rounded-[15px] md:rounded-[25px] object-cover" />
+                  </div>
+                  <div class="flex w-full flex-col gap-5">
+                    <h3 class="font-[600] plusJakartaSans text-[12px] md:text-[14px]">
+                      cPanel Tutorial for Linux Hosting
+                    </h3>
+                    <p class="font-[300] text-[12px] md:text-[14px]">
+                      What is cPanel? Who should learn how to work with cPanel?
+                    </p>
+                    <!-- Divider -->
+                    <div class="h-px w-full bg-[#F7F7F7]"></div>
+                    <div class="flex items-center">
+                      <img src="./assets/images/user.svg" alt="" class="mx-1 inline-block" />
+                      <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <h6 class="text-[#A5A5A5] text-[10px] md:text-[12px]">WHMCSCRAFT</h6>
+                        <p class="mx-2 hidden text-[#A5A5A5] text-[12px] lg:block">
+                          -
+                        </p>
+                        <p class="text-[#A5A5A5] text-[10px] md:text-[12px]">
+                          September 27, 2025
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </section>
+
+      <section
+        class="plusJakartaSans fixed bottom-2 left-1/2 -translate-x-1/2 w-[95%] bg-white shadow-[0_5px_60px_0px_rgba(0,0,0,0.1)] px-6 py-4 rounded-2xl z-50 md:hidden">
+        <div class="flex justify-between">
+          <div class="flex flex-col justify-center items-center text-center">
+            <i class="fi fi-rr-apps text-[20px] text-[#838383]"></i>
+            <p class="text-[#838383] text-[12px] font-[400]">Menu</p>
+          </div>
+          <div class="flex flex-col justify-center items-center text-center">
+            <i class="fi fi-rr-database text-[20px] text-[#838383]"></i>
+            <p class="text-[#838383] text-[12px] font-[400]">Hosting</p>
+          </div>
+          <div class="flex flex-col justify-center items-center text-center">
+            <i class="fi fi-rr-user text-[20px] text-[#838383]"></i>
+            <p class="text-[#838383] text-[12px] font-[400]">User Account</p>
+          </div>
+          <div class="flex flex-col justify-center items-center text-center">
+            <i class="fi fi-rr-phone-call text-[20px] text-[#838383]"></i>
+            <p class="text-[#838383] text-[12px] font-[400]">Support</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="block relative">
+        <img class="absolute left-0 top-[-75px] z-10 hidden md:block" src="./assets/images/befcloud.png" alt="">
+        <img class="absolute right-0 top-[-75px] z-10" src="./assets/images/afcloud.png" alt="">
+        <!-- Container -->
+        <div class="mx-auto w-full max-w-7xl px-5 pt-16 pb-4 md:px-10">
+          <!-- Component -->
+          <div class="flex flex-col md:flex-row justify-between gap-6 md:gap-10">
+            <div class="flex max-w-sm flex-col items-start justify-start gap-8 lg:mr-10">
+              <div class="flex flex-col items-start gap-6">
+                <a href="javascript:void(0);" class="inline-block max-w-full text-black">
+                  <img src="./assets/images/cloudtail-logo.png" alt="" class="inline-block max-h-10" />
+                </a>
+                <p class="text-gray-500 text-[12px] md:text-[14px] plusJakartaSans">
+                  The website is designed with the goal of user convenience and simplification of various processes,
+                  featuring a simple and user-friendly appearance. This design ensures that users can use it without any
+                  problems.
+                </p>
+                <div class="flex gap-4 mt-4">
+                  <div>
+                    <a href="javascript:void(0);"
+                      class="items-center rounded-2xl p-4 text-[#000000] plusJakartaSans font-[300] bg-[#fff] border-1 border-[#EBEBEB]">
+                      <i class="fi fi-brands-instagram mx-1 relative top-[3px] text-[#6a34ff]"></i>
+                      Instagram
+                    </a>
+                  </div>
+                  <div>
+                    <a href="javascript:void(0);"
+                      class="items-center rounded-2xl p-4 text-[#000000] plusJakartaSans font-[300] bg-[#fff] border-1 border-[#EBEBEB]">
+                      <i class="fi fi-brands-telegram mx-1 relative top-[3px] text-[#6a34ff]"></i>
+                      Telegram
+                    </a>
+                  </div>
+
+
+                </div>
+
+              </div>
+
+            </div>
+            <div class="flex flex-col items-start font-semibold">
+              <div class="mb-4">
+                <p class="plusJakartaSans text-[24px] font-[300] text-[#000000]">
+                  <img class="inline-block ml-2" src="./assets/images/Star2.svg" alt="">
+                  <span class="font-[600]">Quick</span> Access
+                </p>
+              </div>
+              <a href="index.html"
+                class="py-2 text-sm font-normal text-gray-500 transition hover:text-blue-600">
+                Home
+              </a>
+              <a href="linux-hosting.html"
+                class="py-2 text-sm font-normal text-gray-500 transition hover:text-blue-600">
+                Services
+              </a>
+              <a href="about-us.html"
+                class="py-2 text-sm font-normal text-gray-500 transition hover:text-blue-600">
+                About Us
+              </a>
+              <a href="contact-us.html"
+                class="py-2 text-sm font-normal text-gray-500 transition hover:text-blue-600">
+                Contact Us
+              </a>
+            </div>
+            <div class="flex flex-col items-start font-semibold">
+              <div class="mb-4">
+                <p class="plusJakartaSans text-[24px] font-[300] text-[#000000]">
+                  <img class="inline-block ml-2" src="./assets/images/Star2.svg" alt="">
+                  <span class="font-[600]">Company</span> Address
+                </p>
+              </div>
+              <p class="text-[12px] md:text-[14px] font-[300] plusJakartaSans">Texas State Capitol, 1100 Congress 
+                <br>
+                Ave Post Code: 78703
+              </p>
+
+              <p class="text-[12px] md:text-[14px] font-[300] plusJakartaSans mt-8">Enter your email to be informed
+                about discounts!</p>
+              <form class="mt-4" action="">
+                <i class="fi fi-rr-envelope relative left-[10px] top-[3px]"></i>
+                <input
+                  class="ml-[-20px] border-1 border-[#E0E0E0] rounded-lg pl-8 py-[13px] placeholder:text-[#000000] placeholder:font-[300] placeholder:text-[13px]"
+                  placeholder="Your email" type="email" name="email" id="">
+                <input
+                  class="border-1 border-[#E0E0E0] rounded-lg px-[16px] py-[14px] ml-1 font-[300] text-[14px] text-[#000]"
+                  type="submit" value="Submit">
+              </form>
+            </div>
+          </div>
+
+
+          <div class="flex flex-col md:flex-row gap-4 justify-between mt-12 md:mt-32 mb-20 md:mb-0 items-center">
+            <div>
+              <img src="./assets/images/tit.svg" alt="">
+            </div>
+            <div>
+              <img src="./assets/images/Lines1.svg" alt="">
+            </div>
+            <div>
+              <button
+                class="relative border-1 border-[#E9E9E9] rounded-full block max-w-[390px] align-middle items-center justify-center px-4 text-[10px] md:text-[13px]"><img
+                  class="inline-block mt-1 max-h-[40px]" src="./assets/images/heart.png" alt=""> Made by WHMCSCRAFT
+              </button>
+            </div>
+            <div>
+              <img src="./assets/images/Lines1.svg" alt="">
+            </div>
+            <div>
+              <button
+                class="relative border-1 border-[#E9E9E9] rounded-full block max-w-[390px] align-middle items-center justify-center px-4 py-2 text-[12px] md:text-[14px]">
+                <a href="#content-section-0">
+                  <i class="fi fi-rr-arrow-alt-to-top relative top-[3px]"></i>
+                  Back to top
+                </a>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="assets/js/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/skeleton-loader.js"></script>
+  <script src="assets/js/swiper-bundle.min.js"></script>
+  <script src="assets/js/pace.min.js"></script>
+  <script src="assets/js/alpine.js"></script>
+  <script src="assets/js/flyonui.js"></script>
+  <script src="assets/js/output.js"></script>
+</body>
+
+</html>

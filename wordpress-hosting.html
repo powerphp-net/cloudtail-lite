@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@1&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/output.css">
+  <link rel="stylesheet" href="assets/css/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="assets/css/uicons-solid-rounded.css">
+  <link rel="stylesheet" href="assets/css/uicons-brands.css">
+  <link rel="shortcut icon" href="assets/images/icon.png" type="image/x-icon">
+  <title>WordPress Hosting - CloudTail Lite</title>
+  <style>
+    [x-cloak] { display: none !important; }
+
+    :root {
+      --p1: #7C3AED;
+      --p2: #EC4899;
+      --p3: #F59E0B;
+      --c1: #06B6D4;
+      --ink: #0F172A;
+      --paper: #FFFFFF;
+    }
+
+    .grad-text {
+      background: linear-gradient(120deg, var(--p1), var(--p2) 50%, var(--c1));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #F1F5F9;
+      box-shadow: 0 10px 40px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .ring-soft {
+      box-shadow: 0 0 0 1px #F1F5F9, 0 25px 60px -25px rgba(124, 58, 237, 0.35);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .btn-grad {
+      background: linear-gradient(120deg, var(--p1), var(--p2));
+      color: white;
+      transition: all 0.3s ease;
+    }
+    .btn-grad:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -10px rgba(124, 58, 237, 0.55);
+    }
+
+    .tab-active-base { background: var(--ink); color: #fff; }
+    .tab-inactive { background: white; color: #475569; }
+    .tab-inactive:hover { background: #F8FAFC; }
+
+    .floaty { animation: floaty 5s ease-in-out infinite; }
+    @keyframes floaty { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-12px);} }
+
+    .ticker { animation: ticker 28s linear infinite; display: flex; }
+    @keyframes ticker { 0% { transform: translateX(0);} 100% { transform: translateX(-50%);} }
+
+    /* Creative pricing table: side rail matrix + spotlight */
+    .plan-spotlight {
+      background: linear-gradient(160deg, #1E1B4B 0%, #4C1D95 50%, #831843 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .plan-spotlight::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.45), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.4), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.25), transparent 50%);
+      pointer-events: none;
+    }
+    .plan-spotlight::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+    .plan-spotlight > * { position: relative; z-index: 1; }
+
+    .plan-side {
+      background: white;
+      border: 1px solid #E2E8F0;
+      transition: all 0.3s ease;
+    }
+    .plan-side:hover {
+      border-color: var(--p1);
+      box-shadow: 0 20px 50px -20px rgba(124, 58, 237, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .feature-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      overflow: hidden;
+    }
+    .feature-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--p1), var(--p2));
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      border-top: 1px dashed #E2E8F0;
+    }
+    .feature-row:first-of-type { border-top: 0; }
+    .feature-row .check-y { color: #16A34A; font-weight: 800; }
+    .feature-row .check-n { color: #CBD5E1; }
+
+    @media (max-width: 768px) {
+      .feature-row { grid-template-columns: 1.2fr 1fr 1fr; }
+      .feature-row .col-hide-md { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="agw">
+    <div class="app bg-[#F8FAFC] text-[#0F172A] plusJakartaSans relative overflow-x-hidden">
+
+      <!-- HEADER -->
+      <header class="px-4 py-5 md:px-6 lg:px-8" x-data="{ mobileMenuOpen: false }">
+        <nav class="mx-auto flex w-full max-w-7xl items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm md:px-6">
+          <a href="index.html" class="flex items-center">
+            <img src="./assets/images/cloudtail-logo.png" alt="CloudTail Logo" class="h-8">
+          </a>
+          <div class="hidden items-center gap-8 lg:flex">
+            <a href="#hero" class="text-[14px] font-[600] text-slate-700 hover:text-[var(--p1)] transition-colors">Home</a>
+            <a href="#features" class="text-[14px] font-[600] text-slate-700 hover:text-[var(--p1)] transition-colors">Features</a>
+            <a href="#pricing" class="text-[14px] font-[600] text-slate-700 hover:text-[var(--p1)] transition-colors">Pricing</a>
+            <a href="#faq" class="text-[14px] font-[600] text-slate-700 hover:text-[var(--p1)] transition-colors">FAQ</a>
+          </div>
+          <div class="hidden items-center gap-3 lg:flex">
+            <a href="login.html" class="text-[14px] font-[700] text-slate-700 hover:text-[var(--p1)]">Login</a>
+            <a href="#pricing" class="btn-grad rounded-full px-5 py-2.5 text-[14px] font-[700]">Get Started</a>
+          </div>
+          <button type="button" class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 lg:hidden" @click="mobileMenuOpen = true">
+            <i class="fi fi-rr-menu-burger"></i>
+          </button>
+
+          <div x-show="mobileMenuOpen" x-transition class="fixed inset-0 z-50 lg:hidden" style="display:none;" x-cloak @click="mobileMenuOpen = false">
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="absolute right-0 top-0 h-full w-80 bg-white p-6" @click.stop>
+              <div class="mb-6 flex items-center justify-between">
+                <img src="./assets/images/cloudtail-logo.png" alt="CloudTail Logo" class="h-7">
+                <button type="button" class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100" @click="mobileMenuOpen = false">
+                  <i class="fi fi-rr-cross-small"></i>
+                </button>
+              </div>
+              <div class="space-y-2">
+                <a href="#hero" class="block rounded-xl bg-slate-50 px-4 py-3 text-[14px] font-[600]">Home</a>
+                <a href="#features" class="block rounded-xl bg-slate-50 px-4 py-3 text-[14px] font-[600]">Features</a>
+                <a href="#pricing" class="block rounded-xl bg-slate-50 px-4 py-3 text-[14px] font-[600]">Pricing</a>
+                <a href="#faq" class="block rounded-xl bg-slate-50 px-4 py-3 text-[14px] font-[600]">FAQ</a>
+              </div>
+              <a href="#pricing" class="btn-grad mt-6 block rounded-full px-4 py-3 text-center text-[14px] font-[700] text-white">Get Started</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+<main>
+
+<!-- 1. HERO -->
+<section id="hero" class="relative overflow-hidden px-4 py-16 md:px-6 lg:px-8 lg:py-24">
+  <div class="blob" style="background: #7C3AED; width: 500px; height: 500px; top: -100px; left: -100px;"></div>
+  <div class="blob" style="background: #EC4899; width: 400px; height: 400px; top: 50%; right: -50px;"></div>
+  <div class="blob" style="background: #06B6D4; width: 350px; height: 350px; bottom: -50px; left: 30%;"></div>
+
+  <div class="mx-auto max-w-7xl relative z-10 grid items-center gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <div class="pill bg-purple-50 text-[var(--p1)] mb-6">
+        <i class="fi fi-brands-wordpress text-[16px]"></i> Managed WordPress Hosting
+      </div>
+      <h1 class="clashDisplay text-[44px] font-[800] leading-[1.05] tracking-tight text-[var(--ink)] md:text-[64px] lg:text-[80px] mb-6">
+        Build Faster.<br>
+        <span class="relative inline-block">
+          <span class="relative z-10 px-3 py-1 rounded-2xl text-white grad-text" style="background: linear-gradient(120deg, var(--p1), var(--p2));">Rank Higher.</span>
+        </span>
+      </h1>
+      <p class="text-[18px] leading-7 text-slate-600 mb-8 max-w-xl">
+        Fully managed WordPress hosting powered by LiteSpeed, object caching, and integrated CDN. We handle the heavy lifting so you can focus on creating.
+      </p>
+      <div class="flex flex-wrap gap-4 mb-8">
+        <a href="#pricing" class="btn-grad rounded-full px-8 py-4 text-[15px] font-[700] inline-flex items-center gap-2">
+          View WP Plans <i class="fi fi-rr-arrow-right"></i>
+        </a>
+        <a href="#features" class="rounded-full border border-slate-200 bg-white px-8 py-4 text-[15px] font-[700] text-slate-800 hover:border-[var(--p1)] hover:text-[var(--p1)] transition-colors">
+          See Features
+        </a>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-[13px] font-[700] text-slate-600">
+        <div class="flex items-center gap-2"><i class="fi fi-rr-check-circle text-[#16A34A]"></i> 30-Day Refund</div>
+        <div class="flex items-center gap-2"><i class="fi fi-rr-check-circle text-[#16A34A]"></i> Free Migration</div>
+        <div class="flex items-center gap-2"><i class="fi fi-rr-check-circle text-[#16A34A]"></i> Auto SSL</div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 relative">
+      <div class="floaty card rounded-3xl p-6 ring-soft">
+        <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+          </div>
+          <span class="pill bg-emerald-50 text-emerald-700">★ Live</span>
+        </div>
+        <div class="text-[12px] font-[800] uppercase tracking-wider text-slate-500 mb-4">// PageSpeed</div>
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white p-4 text-center">
+            <div class="text-[28px] font-[800] leading-none">100</div>
+            <div class="text-[10px] font-[700] uppercase mt-1">Performance</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 text-white p-4 text-center">
+            <div class="text-[28px] font-[800] leading-none">99</div>
+            <div class="text-[10px] font-[700] uppercase mt-1">SEO</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-violet-500 to-violet-600 text-white p-4 text-center">
+            <div class="text-[28px] font-[800] leading-none">100</div>
+            <div class="text-[10px] font-[700] uppercase mt-1">Best Prac.</div>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-[12px] font-[700] text-slate-600">
+            <span>TTFB</span><span class="text-emerald-600">62ms</span>
+          </div>
+          <div class="feature-bar"><div class="feature-bar-fill" style="width: 12%;"></div></div>
+          <div class="flex items-center justify-between text-[12px] font-[700] text-slate-600 mt-3">
+            <span>LCP</span><span class="text-emerald-600">0.4s</span>
+          </div>
+          <div class="feature-bar"><div class="feature-bar-fill" style="width: 18%;"></div></div>
+          <div class="flex items-center justify-between text-[12px] font-[700] text-slate-600 mt-3">
+            <span>CLS</span><span class="text-emerald-600">0.00</span>
+          </div>
+          <div class="feature-bar"><div class="feature-bar-fill" style="width: 4%;"></div></div>
+        </div>
+      </div>
+      <div class="absolute -top-4 -right-4 rotate-6 pill bg-[var(--p2)] text-white shadow-lg">⚡ 0.4s LCP</div>
+      <div class="absolute -bottom-3 -left-3 -rotate-6 pill bg-[var(--c1)] text-white shadow-lg">★ 100% Uptime</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. STATS -->
+<section class="py-12 bg-white border-y border-slate-200">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div>
+      <div class="clashDisplay text-[44px] font-[800] grad-text leading-none mb-1">99.99%</div>
+      <div class="text-[12px] font-[700] uppercase tracking-wider text-slate-500">Uptime SLA</div>
+    </div>
+    <div>
+      <div class="clashDisplay text-[44px] font-[800] grad-text leading-none mb-1">0.4s</div>
+      <div class="text-[12px] font-[700] uppercase tracking-wider text-slate-500">Avg. Page Load</div>
+    </div>
+    <div>
+      <div class="clashDisplay text-[44px] font-[800] grad-text leading-none mb-1">275+</div>
+      <div class="text-[12px] font-[700] uppercase tracking-wider text-slate-500">CDN Edges</div>
+    </div>
+    <div>
+      <div class="clashDisplay text-[44px] font-[800] grad-text leading-none mb-1">10M+</div>
+      <div class="text-[12px] font-[700] uppercase tracking-wider text-slate-500">Sites Hosted</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FEATURE TABS -->
+<section id="features" class="py-20 lg:py-24 bg-[#F8FAFC]">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <div class="pill bg-purple-50 text-[var(--p1)] mb-4 inline-flex">// For WordPress</div>
+      <h2 class="clashDisplay text-[36px] md:text-[52px] font-[800] text-[var(--ink)] leading-tight">Built for <span class="grad-text">WordPress</span></h2>
+    </div>
+
+    <div class="flex justify-center gap-2 mb-10 flex-wrap">
+      <button onclick="switchWPTab('perf', 1)" id="wp-tab-perf-1" class="px-6 py-3 rounded-full text-[14px] font-[700] transition-all tab-active-base">⚡ Performance</button>
+      <button onclick="switchWPTab('sec', 1)" id="wp-tab-sec-1" class="px-6 py-3 rounded-full text-[14px] font-[700] transition-all tab-inactive">🛡 Security</button>
+      <button onclick="switchWPTab('dev', 1)" id="wp-tab-dev-1" class="px-6 py-3 rounded-full text-[14px] font-[700] transition-all tab-inactive">⚙️ Developer</button>
+    </div>
+
+    <div id="wp-panel-perf-1" class="wp-panel-1 grid md:grid-cols-2 gap-10 items-center">
+      <div class="card rounded-3xl p-10 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-[var(--p1)] opacity-10"></div>
+        <i class="fi fi-rr-rocket-lunch text-[64px] grad-text mb-4"></i>
+        <div class="grid grid-cols-3 gap-3 mt-6">
+          <div class="rounded-2xl bg-purple-50 p-3 text-center">
+            <div class="text-[20px] font-[800] text-[var(--p1)]">5x</div>
+            <div class="text-[10px] font-[700] uppercase">Faster</div>
+          </div>
+          <div class="rounded-2xl bg-pink-50 p-3 text-center">
+            <div class="text-[20px] font-[800] text-[var(--p2)]">62ms</div>
+            <div class="text-[10px] font-[700] uppercase">TTFB</div>
+          </div>
+          <div class="rounded-2xl bg-cyan-50 p-3 text-center">
+            <div class="text-[20px] font-[800] text-[var(--c1)]">100%</div>
+            <div class="text-[10px] font-[700] uppercase">Score</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="clashDisplay text-[30px] font-[800] text-[var(--ink)] mb-4">LiteSpeed & Object Caching</h3>
+        <p class="text-slate-600 text-[16px] leading-relaxed mb-6">Our servers use LiteSpeed Web Server, outperforming Nginx and Apache by up to 5x. Combined with Redis Object Cache, your database queries are served from memory.</p>
+        <ul class="space-y-3 text-[15px] font-[600] text-slate-800">
+          <li class="flex items-center gap-3"><i class="fi fi-rr-check-circle text-[#16A34A] text-[18px]"></i> Free LiteSpeed Cache Plugin</li>
+          <li class="flex items-center gap-3"><i class="fi fi-rr-check-circle text-[#16A34A] text-[18px]"></i> NVMe SSD Storage</li>
+          <li class="flex items-center gap-3"><i class="fi fi-rr-check-circle text-[#16A34A] text-[18px]"></i> Redis Object Cache pre-configured</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="wp-panel-sec-1" class="wp-panel-1 hidden grid md:grid-cols-2 gap-10 items-center">
+      <div class="card rounded-3xl p-10 relative overflow-hidden bg-gradient-to-br from-emerald-50 to-white">
+        <i class="fi fi-rr-shield-check text-[64px] text-emerald-600 mb-4"></i>
+        <div class="grid grid-cols-3 gap-3 mt-6">
+          <div class="rounded-2xl bg-emerald-100 p-3 text-center">
+            <div class="text-[20px] font-[800] text-emerald-700">2.4M</div>
+            <div class="text-[10px] font-[700] uppercase">Blocked/day</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-100 p-3 text-center">
+            <div class="text-[20px] font-[800] text-emerald-700">99.9%</div>
+            <div class="text-[10px] font-[700] uppercase">Clean</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-100 p-3 text-center">
+            <div class="text-[20px] font-[800] text-emerald-700">24/7</div>
+            <div class="text-[10px] font-[700] uppercase">Monitor</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="clashDisplay text-[30px] font-[800] text-[var(--ink)] mb-4">Proactive Malware Defense</h3>
+        <p class="text-slate-600 text-[16px] leading-relaxed mb-6">Our Web Application Firewall blocks SQL injections and brute force attacks before they hit your site. We scan and patch vulnerabilities automatically.</p>
+        <ul class="space-y-3 text-[15px] font-[600] text-slate-800">
+          <li class="flex items-center gap-3"><i class="fi fi-rr-check-circle text-[#16A34A] text-[18px]"></i> Custom WAF rulesets</li>
+          <li class="flex items-center gap-3"><i class="fi fi-rr-check-circle text-[#16A34A] text-[18px]"></i> Real-time malware scanning</li>
+          <li class="flex items-center gap-3"><i class="fi fi-rr-check-circle text-[#16A34A] text-[18px]"></i> Auto vulnerability patching</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="wp-panel-dev-1" class="wp-panel-1 hidden grid md:grid-cols-2 gap-10 items-center">
+      <div class="card rounded-3xl p-10 relative overflow-hidden bg-gradient-to-br from-amber-50 to-white">
+        <i class="fi fi-rr-code-branch text-[64px] text-amber-500 mb-4"></i>
+        <div class="grid grid-cols-3 gap-3 mt-6">
+          <div class="rounded-2xl bg-amber-100 p-3 text-center">
+            <div class="text-[20px] font-[800] text-amber-700">1-Click</div>
+            <div class="text-[10px] font-[700] uppercase">Staging</div>
+          </div>
+          <div class="rounded-2xl bg-amber-100 p-3 text-center">
+            <div class="text-[20px] font-[800] text-amber-700">Git</div>
+            <div class="text-[10px] font-[700] uppercase">Push</div>
+          </div>
+          <div class="rounded-2xl bg-amber-100 p-3 text-center">
+            <div class="text-[20px] font-[800] text-amber-700">WP-CLI</div>
+            <div class="text-[10px] font-[700] uppercase">Ready</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="clashDisplay text-[30px] font-[800] text-[var(--ink)] mb-4">1-Click Staging & WP-CLI</h3>
+        <p class="text-slate-600 text-[16px] leading-relaxed mb-6">Clone your production site with a single click to test updates safely. Manage plugins, themes, and users via command line with pre-installed WP-CLI.</p>
+        <ul class="space-y-3 text-[15px] font-[600] text-slate-800">
+          <li class="flex items-center gap-3"><i class="fi fi-rr-check-circle text-[#16A34A] text-[18px]"></i> One-click staging environments</li>
+          <li class="flex items-center gap-3"><i class="fi fi-rr-check-circle text-[#16A34A] text-[18px]"></i> Pre-installed WP-CLI</li>
+          <li class="flex items-center gap-3"><i class="fi fi-rr-check-circle text-[#16A34A] text-[18px]"></i> Git push-to-deploy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FEATURES GRID -->
+<section class="py-20 lg:py-24 bg-white">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
+    <div class="card rounded-3xl p-8 text-center hover:shadow-xl transition-all">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 text-blue-600 flex items-center justify-center text-[28px] mb-5">
+        <i class="fi fi-rr-refresh"></i>
+      </div>
+      <h3 class="clashDisplay text-[22px] font-[800] mb-3">Daily Backups</h3>
+      <p class="text-slate-500 text-[15px]">Automated off-site backups with 1-click restore from any point in the last 30 days.</p>
+    </div>
+    <div class="card rounded-3xl p-8 text-center hover:shadow-xl transition-all">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-600 flex items-center justify-center text-[28px] mb-5">
+        <i class="fi fi-rr-lock"></i>
+      </div>
+      <h3 class="clashDisplay text-[22px] font-[800] mb-3">Free SSL</h3>
+      <p class="text-slate-500 text-[15px]">Auto-renewing Let's Encrypt certificates for every domain and subdomain you host.</p>
+    </div>
+    <div class="card rounded-3xl p-8 text-center hover:shadow-xl transition-all">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-purple-100 to-purple-50 text-purple-600 flex items-center justify-center text-[28px] mb-5">
+        <i class="fi fi-rr-users"></i>
+      </div>
+      <h3 class="clashDisplay text-[22px] font-[800] mb-3">WP Expert Support</h3>
+      <p class="text-slate-500 text-[15px]">24/7 help from WordPress engineers who actually write code, not just scripts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TESTIMONIAL -->
+<section class="py-20 lg:py-24 bg-[#F8FAFC]">
+  <div class="mx-auto max-w-4xl px-4 md:px-6 text-center">
+    <div class="text-amber-400 text-[24px] mb-5">★ ★ ★ ★ ★</div>
+    <h2 class="clashDisplay text-[26px] md:text-[36px] font-[800] text-[var(--ink)] italic leading-tight mb-6">"Since moving to CloudTail's managed WP hosting, our site load times dropped from 2.5s to 0.4s. The staging environment feature alone saves our development team hours every week."</h2>
+    <div class="flex items-center justify-center gap-3">
+      <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--p1)] to-[var(--p2)] flex items-center justify-center text-white text-[16px] font-[800]">SJ</div>
+      <div class="text-left">
+        <div class="font-[800] text-[var(--ink)]">Sarah Jenkins</div>
+        <div class="text-[13px] text-slate-500">Lead Developer, TechFlow Media</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CREATIVE PRICING (spotlight + side rails + feature comparison strip) -->
+<section id="pricing" class="py-20 lg:py-24 bg-white relative overflow-hidden">
+  <div class="blob" style="background: #7C3AED; width: 600px; height: 600px; top: -200px; right: -200px; opacity: 0.15;"></div>
+  <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-12">
+      <div class="pill bg-purple-50 text-[var(--p1)] mb-4 inline-flex">// Plans</div>
+      <h2 class="clashDisplay text-[36px] md:text-[52px] font-[800] text-[var(--ink)] leading-tight">Managed <span class="grad-text">WP Plans</span></h2>
+      <p class="text-slate-500 text-[16px] mt-3 max-w-2xl mx-auto">Three tiers. Free migration on all. Cancel any time with our 30-day refund.</p>
+    </div>
+
+    <!-- Billing toggle -->
+    <div class="flex justify-center mb-12">
+      <div class="inline-flex bg-slate-100 rounded-full p-1.5 gap-1">
+        <button onclick="switchWPPricing('monthly', 1)" id="wp-pm-1" class="px-6 py-2.5 rounded-full text-[13px] font-[700] transition-all tab-active-base">Monthly</button>
+        <button onclick="switchWPPricing('yearly', 1)" id="wp-py-1" class="px-6 py-2.5 rounded-full text-[13px] font-[700] transition-all tab-inactive">Yearly <span class="ml-1 text-emerald-600">– 20%</span></button>
+      </div>
+    </div>
+
+    <!-- Spotlight layout: middle plan tall + glowing, side plans lower -->
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch mb-12">
+
+      <!-- Left: Blogger -->
+      <div class="lg:col-span-3 plan-side rounded-3xl p-7 flex flex-col" data-wp-side>
+        <div class="text-[12px] font-[800] uppercase tracking-wider text-slate-500 mb-1">Tier 01</div>
+        <h3 class="clashDisplay text-[28px] font-[800] text-[var(--ink)] mb-2">Blogger</h3>
+        <p class="text-slate-500 text-[14px] mb-5">For solo writers & personal sites.</p>
+        <div class="wp-price-m flex items-end gap-1 mb-6">
+          <span class="clashDisplay text-[48px] font-[800] text-[var(--ink)] leading-none">$4</span>
+          <span class="pb-1.5 text-[14px] text-slate-500">/mo</span>
+        </div>
+        <div class="wp-price-y hidden flex items-end gap-1 mb-6">
+          <span class="clashDisplay text-[48px] font-[800] text-[var(--ink)] leading-none">$3</span>
+          <span class="pb-1.5 text-[14px] text-slate-500">/mo · $36/yr</span>
+        </div>
+        <ul class="space-y-2.5 mb-6 text-[14px] font-[600] text-slate-700">
+          <li class="flex items-center gap-2"><i class="fi fi-rr-check text-[var(--p1)]"></i> 1 WordPress Site</li>
+          <li class="flex items-center gap-2"><i class="fi fi-rr-check text-[var(--p1)]"></i> 10GB NVMe Storage</li>
+          <li class="flex items-center gap-2"><i class="fi fi-rr-check text-[var(--p1)]"></i> ~25k Visits / Month</li>
+          <li class="flex items-center gap-2"><i class="fi fi-rr-check text-[var(--p1)]"></i> Free SSL & CDN</li>
+          <li class="flex items-center gap-2 text-slate-400"><i class="fi fi-rr-minus-small"></i> <span>1-Click Staging</span></li>
+        </ul>
+        <button class="mt-auto w-full rounded-full bg-slate-100 py-3.5 text-[14px] font-[800] text-slate-800 hover:bg-slate-900 hover:text-white transition-all">Start Blogging</button>
+      </div>
+
+      <!-- Middle: Creator (spotlight) -->
+      <div class="lg:col-span-6 plan-spotlight rounded-3xl p-8 lg:p-10 flex flex-col lg:-translate-y-4" data-wp-spot>
+        <div class="flex items-center justify-between mb-2">
+          <span class="pill bg-white/15 text-white backdrop-blur">★ Most Popular</span>
+          <span class="pill bg-white/10 text-white/80">Save 20% yearly</span>
+        </div>
+        <h3 class="clashDisplay text-[40px] font-[800] mb-2">Creator</h3>
+        <p class="text-white/80 text-[15px] mb-6">For freelancers & growing businesses that need real performance.</p>
+
+        <div class="wp-price-m flex items-end gap-2 mb-2">
+          <span class="clashDisplay text-[68px] font-[800] leading-none">$9</span>
+          <span class="pb-2 text-[16px] text-white/70">/mo</span>
+        </div>
+        <div class="wp-price-y hidden flex items-end gap-2 mb-2">
+          <span class="clashDisplay text-[68px] font-[800] leading-none">$7</span>
+          <span class="pb-2 text-[16px] text-white/70">/mo · billed $84/yr</span>
+        </div>
+        <div class="text-[12px] text-white/60 mb-6">+ 30-day money-back guarantee</div>
+
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="rounded-2xl bg-white/10 backdrop-blur p-3 text-center">
+            <div class="text-[10px] font-[700] uppercase text-white/60">Sites</div>
+            <div class="clashDisplay text-[24px] font-[800]">5</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur p-3 text-center">
+            <div class="text-[10px] font-[700] uppercase text-white/60">Storage</div>
+            <div class="clashDisplay text-[24px] font-[800]">50GB</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur p-3 text-center">
+            <div class="text-[10px] font-[700] uppercase text-white/60">Visits / mo</div>
+            <div class="clashDisplay text-[24px] font-[800]">100K</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur p-3 text-center">
+            <div class="text-[10px] font-[700] uppercase text-white/60">Backups</div>
+            <div class="clashDisplay text-[24px] font-[800]">Daily</div>
+          </div>
+        </div>
+
+        <ul class="space-y-2.5 mb-8 text-[14px] font-[600] text-white">
+          <li class="flex items-center gap-2"><i class="fi fi-sr-check text-[var(--c1)]"></i> 5 WordPress Sites</li>
+          <li class="flex items-center gap-2"><i class="fi fi-sr-check text-[var(--c1)]"></i> 50GB NVMe Storage</li>
+          <li class="flex items-center gap-2"><i class="fi fi-sr-check text-[var(--c1)]"></i> 1-Click Staging + WP-CLI</li>
+          <li class="flex items-center gap-2"><i class="fi fi-sr-check text-[var(--c1)]"></i> Priority Support (4h SLA)</li>
+          <li class="flex items-center gap-2"><i class="fi fi-sr-check text-[var(--c1)]"></i> Daily Backups · 30d Retention</li>
+        </ul>
+        <button class="mt-auto w-full rounded-full bg-white py-4 text-[15px] font-[800] text-[var(--p1)] hover:scale-[1.02] transition-all">Get Started</button>
+      </div>
+
+      <!-- Right: Agency -->
+      <div class="lg:col-span-3 plan-side rounded-3xl p-7 flex flex-col" data-wp-side>
+        <div class="text-[12px] font-[800] uppercase tracking-wider text-slate-500 mb-1">Tier 03</div>
+        <h3 class="clashDisplay text-[28px] font-[800] text-[var(--ink)] mb-2">Agency</h3>
+        <p class="text-slate-500 text-[14px] mb-5">For studios managing many clients.</p>
+        <div class="wp-price-m flex items-end gap-1 mb-6">
+          <span class="clashDisplay text-[48px] font-[800] text-[var(--ink)] leading-none">$29</span>
+          <span class="pb-1.5 text-[14px] text-slate-500">/mo</span>
+        </div>
+        <div class="wp-price-y hidden flex items-end gap-1 mb-6">
+          <span class="clashDisplay text-[48px] font-[800] text-[var(--ink)] leading-none">$23</span>
+          <span class="pb-1.5 text-[14px] text-slate-500">/mo · $276/yr</span>
+        </div>
+        <ul class="space-y-2.5 mb-6 text-[14px] font-[600] text-slate-700">
+          <li class="flex items-center gap-2"><i class="fi fi-rr-check text-[var(--p1)]"></i> Unlimited Sites</li>
+          <li class="flex items-center gap-2"><i class="fi fi-rr-check text-[var(--p1)]"></i> 200GB NVMe Storage</li>
+          <li class="flex items-center gap-2"><i class="fi fi-rr-check text-[var(--p1)]"></i> ~500k Visits / Month</li>
+          <li class="flex items-center gap-2"><i class="fi fi-rr-check text-[var(--p1)]"></i> Client Management</li>
+          <li class="flex items-center gap-2"><i class="fi fi-rr-check text-[var(--p1)]"></i> VIP Slack Support</li>
+        </ul>
+        <button class="mt-auto w-full rounded-full bg-slate-100 py-3.5 text-[14px] font-[800] text-slate-800 hover:bg-slate-900 hover:text-white transition-all">Go Agency</button>
+      </div>
+    </div>
+
+    <!-- Feature comparison strip -->
+    <div class="card rounded-3xl p-4 md:p-6 overflow-hidden">
+      <div class="text-[12px] font-[800] uppercase tracking-wider text-slate-500 mb-2 px-2">Compare features</div>
+      <div class="feature-row bg-slate-50 rounded-xl font-[800] text-[12px] uppercase text-slate-500">
+        <div>Feature</div>
+        <div class="text-center col-hide-md">Blogger</div>
+        <div class="text-center text-[var(--p1)]">Creator</div>
+        <div class="text-center col-hide-md">Agency</div>
+      </div>
+      <div class="feature-row text-[14px] font-[600]">
+        <div>LiteSpeed + LSCache</div>
+        <div class="text-center col-hide-md check-y">✓</div>
+        <div class="text-center check-y">✓</div>
+        <div class="text-center col-hide-md check-y">✓</div>
+      </div>
+      <div class="feature-row text-[14px] font-[600]">
+        <div>1-Click Staging</div>
+        <div class="text-center col-hide-md check-n">—</div>
+        <div class="text-center check-y">✓</div>
+        <div class="text-center col-hide-md check-y">✓</div>
+      </div>
+      <div class="feature-row text-[14px] font-[600]">
+        <div>Object Cache (Redis)</div>
+        <div class="text-center col-hide-md check-n">—</div>
+        <div class="text-center check-y">✓</div>
+        <div class="text-center col-hide-md check-y">✓</div>
+      </div>
+      <div class="feature-row text-[14px] font-[600]">
+        <div>Multisite Support</div>
+        <div class="text-center col-hide-md check-n">—</div>
+        <div class="text-center check-n">—</div>
+        <div class="text-center col-hide-md check-y">✓</div>
+      </div>
+      <div class="feature-row text-[14px] font-[600]">
+        <div>White-label Client Panel</div>
+        <div class="text-center col-hide-md check-n">—</div>
+        <div class="text-center check-n">—</div>
+        <div class="text-center col-hide-md check-y">✓</div>
+      </div>
+      <div class="feature-row text-[14px] font-[600]">
+        <div>Hourly Backups</div>
+        <div class="text-center col-hide-md check-n">Weekly</div>
+        <div class="text-center check-y">Daily</div>
+        <div class="text-center col-hide-md check-y">Hourly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section id="faq" class="py-20 lg:py-24 bg-[#F8FAFC]">
+  <div class="mx-auto max-w-3xl px-4 md:px-6">
+    <div class="text-center mb-12">
+      <div class="pill bg-purple-50 text-[var(--p1)] mb-4 inline-flex">// FAQ</div>
+      <h2 class="clashDisplay text-[36px] md:text-[44px] font-[800] text-[var(--ink)]">Frequently Asked <span class="grad-text">Questions</span></h2>
+    </div>
+    <div class="space-y-3">
+      <details class="card rounded-2xl p-6 group">
+        <summary class="flex justify-between items-center font-[700] text-[17px] cursor-pointer list-none">
+          <span>Do I need a caching plugin?</span>
+          <i class="fi fi-rr-plus text-[var(--p1)] text-[18px] group-open:hidden"></i>
+          <i class="fi fi-rr-minus text-[var(--p1)] text-[18px] hidden group-open:inline"></i>
+        </summary>
+        <p class="mt-3 text-slate-600 leading-relaxed">No, LiteSpeed Cache is pre-installed at the server level. You don't need to pay for WP Rocket or other premium caching plugins.</p>
+      </details>
+      <details class="card rounded-2xl p-6 group">
+        <summary class="flex justify-between items-center font-[700] text-[17px] cursor-pointer list-none">
+          <span>Will you migrate my site?</span>
+          <i class="fi fi-rr-plus text-[var(--p1)] text-[18px] group-open:hidden"></i>
+          <i class="fi fi-rr-minus text-[var(--p1)] text-[18px] hidden group-open:inline"></i>
+        </summary>
+        <p class="mt-3 text-slate-600 leading-relaxed">Yes! We offer free, white-glove migration for all new WordPress hosting accounts. Our team handles everything with zero downtime.</p>
+      </details>
+      <details class="card rounded-2xl p-6 group">
+        <summary class="flex justify-between items-center font-[700] text-[17px] cursor-pointer list-none">
+          <span>Are SSL certificates included?</span>
+          <i class="fi fi-rr-plus text-[var(--p1)] text-[18px] group-open:hidden"></i>
+          <i class="fi fi-rr-minus text-[var(--p1)] text-[18px] hidden group-open:inline"></i>
+        </summary>
+        <p class="mt-3 text-slate-600 leading-relaxed">Yes, automatically provisioned and renewing Let's Encrypt SSL certificates are included for every domain you host with us.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="py-20 lg:py-24 bg-white text-center">
+  <div class="mx-auto max-w-3xl px-4 md:px-6">
+    <h2 class="clashDisplay text-[40px] md:text-[56px] font-[800] text-[var(--ink)] mb-6">Start your WordPress journey.</h2>
+    <p class="text-slate-500 text-[17px] mb-8">30-day refund. Free migration. Cancel any time.</p>
+    <a href="#pricing" class="btn-grad inline-block rounded-full px-12 py-5 text-[16px] font-[800]">Create Account</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-slate-200 bg-white px-4 py-10 md:px-6 lg:px-8">
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div>
+      <img src="./assets/images/cloudtail-logo.png" alt="CloudTail Logo" class="h-8">
+      <p class="mt-3 max-w-xl text-[14px] text-slate-500">Managed WordPress hosting built for creators who care about speed, security, and simplicity.</p>
+    </div>
+    <a href="index.html" class="rounded-full border border-slate-200 bg-white px-6 py-3 text-[14px] font-[800] text-slate-800 hover:border-[var(--p1)] hover:text-[var(--p1)] transition-colors">Back To Home</a>
+  </div>
+</footer>
+
+    </div>
+  </div>
+
+  <script>
+    function switchWPTab(tab, group) {
+      document.querySelectorAll('.wp-panel-' + group).forEach(el => el.classList.add('hidden'));
+      document.getElementById('wp-panel-' + tab + '-' + group).classList.remove('hidden');
+      document.querySelectorAll('[id^="wp-tab-"][id$="-' + group + '"]').forEach(el => {
+        el.classList.remove('tab-active-base');
+        el.classList.add('tab-inactive');
+      });
+      const btn = document.getElementById('wp-tab-' + tab + '-' + group);
+      btn.classList.remove('tab-inactive');
+      btn.classList.add('tab-active-base');
+    }
+
+    function switchWPPricing(period, group) {
+      const showM = period === 'monthly';
+      document.querySelectorAll('.wp-price-m').forEach(el => el.classList.toggle('hidden', !showM));
+      document.querySelectorAll('.wp-price-y').forEach(el => el.classList.toggle('hidden', showM));
+      document.querySelectorAll('[id^="wp-p"][id$="-' + group + '"]').forEach(el => {
+        el.classList.remove('tab-active-base');
+        el.classList.add('tab-inactive');
+      });
+      const btn = document.getElementById('wp-p' + (showM ? 'm' : 'y') + '-' + group);
+      btn.classList.remove('tab-inactive');
+      btn.classList.add('tab-active-base');
+    }
+  </script>
+
+  <script src="assets/js/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/skeleton-loader.js"></script>
+  <script src="assets/js/swiper-bundle.min.js"></script>
+  <script src="assets/js/pace.min.js"></script>
+  <script src="assets/js/alpine.js"></script>
+  <script src="assets/js/flyonui.js"></script>
+  <script src="assets/js/output.js"></script>
+</body>
+
+</html>

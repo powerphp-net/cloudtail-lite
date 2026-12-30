@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@1&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/output.css">
+   <link rel="shortcut icon" href="assets/images/icon.png" type="image/x-icon">
+  <title>Login - CloudTail Lite</title>
+</head>
+
+<body class="bg-[#fff] plusJakartaSans">
+
+  <div class="agw">
+    <section class="min-h-[100dvh] w-full p-4 md:p-8 flex items-center justify-center">
+      <div class="flex flex-col lg:flex-row justify-center lg:justify-around gap-6 lg:gap-10 w-full lg:h-full">
+        <div
+          class="hidden lg:flex rounded-3xl bg-[#cde4fc] py-10 px-20 lg:px-40 flex-col justify-start relative w-full lg:w-auto lg:min-h-[100dvh] lg:-mx-8 lg:-my-4">
+          <img class="absolute bottom-0 right-0 w-[150px] lg:w-auto" src="./assets/images/image.png" alt="">
+          <img class="absolute top-[20%] left-[-100px] lg:left-[-160px] w-[150px] lg:w-auto"
+            src="./assets/images/cl1.png" alt="">
+          <h3 class="mt-10 relative lg:right-[-95px] text-right">
+            <span class="block text-black font-[300] text-[20px] lg:text-[28px]">
+              An extraordinary experience with
+            </span>
+            <span class="block text-black font-[700] text-[32px] lg:text-[48px]">
+              CloudTail Server!
+            </span>
+          </h3>
+        </div>
+        <div class="flex flex-col justify-center items-center w-full max-w-[400px] text-center mx-auto lg:mx-0">
+          <h2 class="text-[28px] lg:text-[32px] font-[700]">
+            Client Area
+          </h2>
+          <p class="text-[12px] lg:text-[14px] mt-2">
+            If you already have an account, log in now and use our unique features. Your security and ease is our
+            priority!
+          </p>
+          <nav class="tabs bg-[#f2f2f2] rounded-full w-fit space-x-1 overflow-x-auto p-2 my-6 lg:my-8 mx-auto"
+            aria-label="Tabs" role="tablist" aria-orientation="horizontal">
+            <button type="button"
+              class="btn btn-text active-tab:bg-white active-tab:text-black hover:text-primary active hover:bg-transparent rounded-full min-w-[100px] lg:min-w-[120px] active-tab:shadow-lg text-[12px] lg:text-[14px]"
+              id="tabs-segment-item-1" data-tab="#tabs-segment-1" aria-controls="tabs-segment-1" role="tab"
+              aria-selected="true">
+              Login
+            </button>
+            <button type="button"
+              class="btn btn-text active-tab:bg-white active-tab:text-black hover:text-primary hover:bg-transparent rounded-full min-w-[100px] lg:min-w-[120px] active-tab:shadow-lg text-[12px] lg:text-[14px]"
+              id="tabs-segment-item-2" data-tab="#tabs-segment-2" aria-controls="tabs-segment-2" role="tab"
+              aria-selected="false">
+              Register
+            </button>
+
+          </nav>
+          <div class="mt-3 w-full px-4 lg:px-0">
+            <div id="tabs-segment-1" role="tabpanel" aria-labelledby="tabs-segment-item-1">
+              <form class="space-y-5">
+
+                <div class="mb-4">
+                  <div class="relative">
+                    <i
+                      class="fi fi-rr-envelope absolute left-4 top-1/2 -translate-y-1/2 text-[#838383] text-sm lg:text-base"></i>
+                    <input type="email"
+                      class="w-full border border-[#E4E4E4] rounded-lg lg:rounded-xl py-3 lg:py-4 pl-10 lg:pl-12 pr-4 text-[12px] lg:text-[13px] focus:border-[#632AFF] focus:outline-none transition-all"
+                      placeholder="Email Address">
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="relative">
+                    <i
+                      class="fi fi-rr-lock absolute left-4 top-1/2 -translate-y-1/2 text-[#838383] text-sm lg:text-base"></i>
+                    <input type="password"
+                      class="w-full border border-[#E4E4E4] rounded-lg lg:rounded-xl py-3 lg:py-4 pl-10 lg:pl-12 pr-4 text-[12px] lg:text-[13px] focus:border-[#632AFF] focus:outline-none transition-all"
+                      placeholder="Password">
+                  </div>
+                </div>
+
+                <button type="submit"
+                  class="w-full bg-[#632AFF] text-white py-3 lg:py-4 rounded-lg lg:rounded-xl text-[12px] lg:text-[14px] font-[500] hover:bg-[#5020DD] transition-all duration-300 flex items-center justify-center gap-2">
+                  <i class="fi fi-rr-paper-plane relative top-[2px]"></i>
+                  Login
+                </button>
+              </form>
+            </div>
+            <div id="tabs-segment-2" class="hidden" role="tabpanel" aria-labelledby="tabs-segment-item-2">
+              <form class="space-y-4 lg:space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 mb-4">
+                  <div>
+                    <div class="relative">
+                      <i
+                        class="fi fi-rr-user absolute left-4 top-1/2 -translate-y-1/2 text-[#838383] text-sm lg:text-base"></i>
+                      <input type="text"
+                        class="w-full border border-[#E4E4E4] rounded-lg lg:rounded-xl py-3 lg:py-4 pl-10 lg:pl-12 pr-4 text-[12px] lg:text-[13px] focus:border-[#632AFF] focus:outline-none transition-all"
+                        placeholder="First Name">
+                    </div>
+                  </div>
+                  <div>
+                    <div class="relative">
+                      <i
+                        class="fi fi-rr-user absolute left-4 top-1/2 -translate-y-1/2 text-[#838383] text-sm lg:text-base"></i>
+                      <input type="text"
+                        class="w-full border border-[#E4E4E4] rounded-lg lg:rounded-xl py-3 lg:py-4 pl-10 lg:pl-12 pr-4 text-[12px] lg:text-[13px] focus:border-[#632AFF] focus:outline-none transition-all"
+                        placeholder="Last Name">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="relative">
+                    <i
+                      class="fi fi-rr-envelope absolute left-4 top-1/2 -translate-y-1/2 text-[#838383] text-sm lg:text-base"></i>
+                    <input type="email"
+                      class="w-full border border-[#E4E4E4] rounded-lg lg:rounded-xl py-3 lg:py-4 pl-10 lg:pl-12 pr-4 text-[12px] lg:text-[13px] focus:border-[#632AFF] focus:outline-none transition-all"
+                      placeholder="Email Address">
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="relative">
+                    <i
+                      class="fi fi-rr-phone-call absolute left-4 top-1/2 -translate-y-1/2 text-[#838383] text-sm lg:text-base"></i>
+                    <input type="tel"
+                      class="w-full border border-[#E4E4E4] rounded-lg lg:rounded-xl py-3 lg:py-4 pl-10 lg:pl-12 pr-4 text-[12px] lg:text-[13px] focus:border-[#632AFF] focus:outline-none transition-all"
+                      placeholder="Phone Number">
+                  </div>
+                </div>
+
+                <button type="submit"
+                  class="w-full bg-[#632AFF] text-white py-3 lg:py-4 rounded-lg lg:rounded-xl text-[12px] lg:text-[14px] font-[500] hover:bg-[#5020DD] transition-all duration-300 flex items-center justify-center gap-2">
+                  <i class="fi fi-rr-paper-plane relative top-[2px]"></i>
+                  Register
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+          <section
+        class="plusJakartaSans fixed bottom-2 left-1/2 -translate-x-1/2 w-[95%] bg-white shadow-[0_5px_60px_0px_rgba(0,0,0,0.1)] px-6 py-4 rounded-2xl z-50 md:hidden">
+        <div class="flex justify-between">
+          <div class="flex flex-col justify-center items-center text-center">
+            <i class="fi fi-rr-apps text-[20px] text-[#838383]"></i>
+            <p class="text-[#838383] text-[12px] font-[400]">Menu</p>
+          </div>
+          <div class="flex flex-col justify-center items-center text-center">
+            <i class="fi fi-rr-database text-[20px] text-[#838383]"></i>
+            <p class="text-[#838383] text-[12px] font-[400]">Hosting</p>
+          </div>
+          <div class="flex flex-col justify-center items-center text-center">
+            <i class="fi fi-rr-user text-[20px] text-[#838383]"></i>
+            <p class="text-[#838383] text-[12px] font-[400]">User Account</p>
+          </div>
+          <div class="flex flex-col justify-center items-center text-center">
+            <i class="fi fi-rr-phone-call text-[20px] text-[#838383]"></i>
+            <p class="text-[#838383] text-[12px] font-[400]">Support</p>
+          </div>
+        </div>
+      </section>
+  </div>
+
+
+
+
+
+
+  <script src="assets/js/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/skeleton-loader.js"></script>
+  <script src="assets/js/swiper-bundle.min.js"></script>
+  <script src="assets/js/pace.min.js"></script>
+  <script src="assets/js/alpine.js"></script>
+  <script src="assets/js/flyonui.js"></script>
+  <script src="assets/js/output.js"></script>
+</body>
+
+</html>
